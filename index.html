@@ -4369,6 +4369,579 @@ body {
     font-size: 11px;
   }
 }
+
+/* ==========================================================================
+   参考图式居中报告版（v3）
+   顶部卡片改为全居中：大号百分比 → 人物名 → 人物性格 → 派系 → 主导维度 → 人物心声。
+   将星坐标与六字解释入口隐藏；新增「现实中的你」与「你的三句人物台词」两张独立白卡。
+   ========================================================================== */
+
+.result-sheet .result-intro,
+.result-sheet .result-code {
+  display: none !important;
+}
+
+.result-sheet .result-heading {
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+  padding: 20px 24px 4px;
+  border: 1px solid var(--qf-card-border);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--qf-surface);
+  color: var(--qf-ink-soft);
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+
+.result-sheet .result-heading::before,
+.result-sheet .result-heading::after {
+  display: none;
+}
+
+.result-sheet .result-heading > span {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.result-sheet .result-heading > span::after {
+  content: none;
+  display: none;
+}
+
+.result-sheet .qf-fit-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 6px 24px 2px;
+  border: 0;
+  border-right: 1px solid var(--qf-card-border);
+  border-left: 1px solid var(--qf-card-border);
+  border-radius: 0;
+  background: var(--qf-surface);
+  text-align: center;
+}
+
+.result-sheet .qf-fit-score {
+  justify-content: center;
+  min-width: 0;
+  color: var(--qf-jade-deep);
+  line-height: 1;
+}
+
+.result-sheet .qf-fit-score strong {
+  font-size: clamp(76px, 9vw, 96px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.result-sheet .qf-fit-score span {
+  margin-left: 2px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.result-sheet .qf-fit-copy {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  text-align: center;
+}
+
+.result-sheet .qf-fit-label {
+  margin: 0;
+  color: var(--qf-ink);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+}
+
+.result-sheet .qf-fit-note {
+  margin: 0;
+  color: var(--qf-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.result-sheet .qf-general-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 6px 24px 30px;
+  border: 1px solid var(--qf-card-border);
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+  background: var(--qf-surface);
+  text-align: center;
+}
+
+.result-sheet .qf-general-hero__main {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.result-sheet .qf-seal--hero {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  font-size: 36px;
+  transform: rotate(-2deg);
+}
+
+.result-sheet .qf-general-name {
+  margin: 0 0 6px;
+  color: var(--qf-ink);
+  font-size: clamp(44px, 5.2vw, 58px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.result-sheet .qf-general-persona {
+  margin: 0 0 4px;
+  color: var(--qf-ink);
+  font-family: var(--qf-sans);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.result-sheet .qf-general-faction {
+  margin: 0 0 12px;
+  color: var(--qf-ink-soft);
+  font-family: var(--qf-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.result-sheet .qf-keywords {
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.result-sheet .qf-keywords li {
+  padding: 5px 13px;
+  border: 1.5px solid #8eb3a1;
+  border-radius: 999px;
+  background: #e5f0ea;
+  color: var(--qf-jade-deep);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}
+
+.result-sheet .qf-general-dominant {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 15px;
+}
+
+.result-sheet .qf-general-dominant .qf-dominant {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 31px;
+  padding: 5px 16px;
+  border: 1px solid #8eb3a1;
+  border-radius: 999px;
+  background: #dcece4;
+  color: var(--qf-jade-deep);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.result-sheet .qf-voice {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 13px 18px 15px;
+  overflow: hidden;
+  border: 1px solid #a8c8b8;
+  border-left: 1px solid #a8c8b8;
+  border-radius: 16px;
+  background: #e5f0ea;
+  text-align: center;
+}
+
+.result-sheet .qf-voice::after {
+  display: none;
+}
+
+.result-sheet .qf-voice__label {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--qf-jade-deep);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.10em;
+  text-align: center;
+}
+
+.result-sheet .qf-voice__quote {
+  margin: 0;
+  color: var(--qf-ink);
+  font-family: var(--qf-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* 05 · 现实中的你：白卡内一张浅底说明。 */
+.result-sheet .qf-reality,
+.result-sheet .qf-lines {
+  margin: 16px 0 0;
+  padding: 22px 28px 24px;
+  border: 1px solid var(--qf-card-border);
+  border-radius: 22px;
+  background: var(--qf-surface);
+  box-shadow: 0 10px 26px rgba(11, 43, 35, 0.10);
+}
+
+.result-sheet .qf-reality .qf-part-head,
+.result-sheet .qf-lines .qf-part-head {
+  margin: 0 0 14px;
+}
+
+.result-sheet .qf-reality__box {
+  padding: 17px 18px 18px;
+  border: 1px solid #afcabc;
+  border-radius: 16px;
+  background: #f2f6ef;
+}
+
+.result-sheet .qf-reality__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--qf-ink);
+  font-family: var(--qf-sans);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.result-sheet .qf-reality__box p {
+  margin: 0;
+  color: var(--qf-ink-soft);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.9;
+}
+
+/* 07 · 你的三句人物台词：三张浅底引语卡，底部明确标注为创意台词。 */
+.result-sheet .qf-lines__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+}
+
+.result-sheet .qf-lines__item {
+  margin: 0;
+  padding: 15px 17px;
+  border: 1px solid #b2ccbf;
+  border-radius: 15px;
+  background: #f2f6ef;
+  color: var(--qf-ink);
+  font-family: var(--qf-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0.015em;
+}
+
+.result-sheet .qf-lines__note {
+  margin: 12px 0 0;
+  color: var(--qf-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 680px) {
+  .result-sheet .result-heading {
+    padding: 18px 16px 2px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .result-sheet .result-heading > span {
+    font-size: 14px;
+  }
+
+  .result-sheet .qf-fit-line {
+    gap: 1px;
+    padding: 4px 16px 2px;
+  }
+
+  .result-sheet .qf-fit-score strong {
+    font-size: 72px;
+  }
+
+  .result-sheet .qf-fit-score span {
+    font-size: 30px;
+  }
+
+  .result-sheet .qf-fit-label {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .result-sheet .qf-fit-note {
+    font-size: 10.5px;
+  }
+
+  .result-sheet .qf-general-hero {
+    gap: 0;
+    padding: 4px 16px 24px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .result-sheet .qf-seal--hero {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 10px;
+    border-radius: 10px;
+    font-size: 30px;
+  }
+
+  .result-sheet .qf-general-name {
+    margin-bottom: 4px;
+    font-size: 40px;
+  }
+
+  .result-sheet .qf-general-persona {
+    margin-bottom: 3px;
+    font-size: 17px;
+  }
+
+  .result-sheet .qf-general-faction {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .result-sheet .qf-keywords {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .result-sheet .qf-keywords li {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .result-sheet .qf-general-dominant {
+    margin-bottom: 12px;
+  }
+
+  .result-sheet .qf-general-dominant .qf-dominant {
+    min-height: 28px;
+    padding: 4px 13px;
+    font-size: 12px;
+  }
+
+  .result-sheet .qf-voice {
+    max-width: 300px;
+    padding: 12px 14px 13px;
+    border-radius: 14px;
+  }
+
+  .result-sheet .qf-voice__label {
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  .result-sheet .qf-voice__quote {
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  .result-sheet .qf-reality,
+  .result-sheet .qf-lines {
+    margin-top: 14px;
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .result-sheet .qf-reality .qf-part-head,
+  .result-sheet .qf-lines .qf-part-head {
+    margin-bottom: 12px;
+  }
+
+  .result-sheet .qf-reality__box {
+    padding: 15px 16px 16px;
+    border-radius: 14px;
+  }
+
+  .result-sheet .qf-reality__label {
+    font-size: 16px;
+  }
+
+  .result-sheet .qf-reality__box p {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .result-sheet .qf-lines__item {
+    padding: 14px 15px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .result-sheet .qf-lines__note {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 370px) {
+  .result-sheet .result-heading {
+    padding: 16px 12px 2px;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .result-sheet .result-heading > span {
+    font-size: 13px;
+  }
+
+  .result-sheet .qf-fit-line {
+    padding: 2px 12px 2px;
+  }
+
+  .result-sheet .qf-fit-score strong {
+    font-size: 62px;
+  }
+
+  .result-sheet .qf-fit-score span {
+    font-size: 26px;
+  }
+
+  .result-sheet .qf-fit-label {
+    font-size: 12px;
+  }
+
+  .result-sheet .qf-fit-note {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .result-sheet .qf-general-hero {
+    gap: 0;
+    padding: 2px 12px 20px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .result-sheet .qf-seal--hero {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 8px;
+    font-size: 27px;
+  }
+
+  .result-sheet .qf-general-name {
+    font-size: 35px;
+  }
+
+  .result-sheet .qf-general-persona {
+    font-size: 15.5px;
+  }
+
+  .result-sheet .qf-general-faction {
+    font-size: 12.5px;
+  }
+
+  .result-sheet .qf-keywords {
+    gap: 5px;
+  }
+
+  .result-sheet .qf-keywords li {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .result-sheet .qf-general-dominant .qf-dominant {
+    min-height: 26px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+  }
+
+  .result-sheet .qf-voice {
+    max-width: 270px;
+    padding: 11px 12px 12px;
+  }
+
+  .result-sheet .qf-voice__label {
+    font-size: 12.5px;
+  }
+
+  .result-sheet .qf-voice__quote {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .result-sheet .qf-reality,
+  .result-sheet .qf-lines {
+    padding: 16px 12px 18px;
+    border-radius: 18px;
+  }
+
+  .result-sheet .qf-reality__box {
+    padding: 14px 13px 15px;
+    border-radius: 12px;
+  }
+
+  .result-sheet .qf-reality__label {
+    font-size: 15px;
+  }
+
+  .result-sheet .qf-reality__box p {
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+
+  .result-sheet .qf-lines__item {
+    padding: 13px 12px;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .result-sheet .qf-lines__note {
+    font-size: 10px;
+  }
+}
 </style></head>
 <body><div id="root"></div><script id="project-config" type="application/json">{"schemaVersion":1,"id":"qingfeng-jiangpu-20261227","site":{"title":"青锋将谱","subtitle":"若在史书里，\n你会是哪位武将？","description":"不用懂兵法，也不用背历史。凭第一感觉回答 30 道小问题，从六个性格坐标里，找到最像你的中国武将。","disclaimer":"本测试为趣味性格倾向探索，不是专业心理测评，也不是对历史人物的完整评价。把它当作一面轻松的镜子就好。","resultIntro":"你的将星坐标","startLabel":"测测我的将星","themeColor":"#2b7564"},"settings":{"scalePoints":5,"scaleLabels":["不像我","不太像","说不清","有点像","很像我"],"perPage":4,"selection":"all","perPole":2,"shuffle":true,"showEditor":false},"dimensions":[{"id":"ambition","name":"志向","role":"main","tiePoleId":"guard","poles":[{"id":"edge","code":"锋","name":"开拓者","description":"你更愿意主动推开新的大门，把目光放在更远的地方。新挑战会让你兴奋，你也更享受从无到有、把版图做大的过程。"},{"id":"guard","code":"盾","name":"守护者","description":"你更愿意守住已经珍视的人、事与根基。让局面稳定、让身边人安心，会给你更持久的力量。"}]},{"id":"strategy","name":"将略","role":"main","tiePoleId":"plan","poles":[{"id":"plan","code":"谋","name":"筹谋派","description":"面对复杂局面，你习惯先收集信息、推演几步，再决定怎么出手。想清楚规则与退路，会让你更有底气。"},{"id":"snap","code":"断","name":"果决派","description":"你更相信当机立断的力量。信息不必等到十成，抓住最关键的一点，就敢先迈步，再在行动中修正。"}]},{"id":"tempo","name":"兵势","role":"main","tiePoleId":"steady","poles":[{"id":"rapid","code":"疾","name":"迅疾派","description":"你喜欢利落的节奏。目标一旦清楚，就希望尽快看到进展；抓住窗口、迅速推进，会让你格外有精神。"},{"id":"steady","code":"稳","name":"持重派","description":"你更看重持续的积累与扎实的根基。宁可多花一点时间准备，也不愿把结果交给仓促和侥幸。"}]},{"id":"leadership","name":"治军","role":"main","tiePoleId":"bond","poles":[{"id":"rule","code":"刚","name":"法度派","description":"你重视标准、边界和公平。该说清楚的原则不绕弯，该守住的底线不轻易让步；严明会给你安全感。"},{"id":"bond","code":"和","name":"同心派","description":"你更容易留意到人的情绪与处境，也愿意用倾听和体谅凝聚大家。你相信，被理解的人才会真正愿意同行。"}]},{"id":"art","name":"兵道","role":"main","tiePoleId":"orthodox","poles":[{"id":"unorthodox","code":"奇","name":"出奇派","description":"遇到难题时，你更愿意换个角度，走一条没人试过的路。你不排斥灵光一现，也擅长用巧劲和变通打开僵局。"},{"id":"orthodox","code":"正","name":"守正派","description":"你更相信扎实的基本功、清楚的章法和经得起检验的正道。比起押宝奇招，你愿意把该做的事做到位，用实力说话。"}]},{"id":"temperament","name":"性情","role":"main","tiePoleId":"reserved","poles":[{"id":"outgoing","code":"放","name":"外放派","description":"你的情绪和态度比较容易让人看见：欣赏就直说，不满也藏不住。你靠真性情和感染力带动人，也常常是人群里最有存在感的那一个。"},{"id":"reserved","code":"敛","name":"内敛派","description":"你不太习惯把情绪挂在脸上，更愿意先观察、再开口。你沉稳、克制，很多想法会放在心里慢慢成形；别人要多相处一阵，才会发现你的坚定。"}]}],"questions":[{"id":"q01","dimensionId":"ambition","poleId":"edge","text":"面对一个全新领域，比起守住现有成果，我更想试试自己能走多远。","weight":1,"required":false},{"id":"q02","dimensionId":"ambition","poleId":"guard","text":"做重要决定时，我会优先考虑怎样让身边的人和现有的东西不受影响。","weight":1,"required":false},{"id":"q03","dimensionId":"ambition","poleId":"edge","text":"比起待在熟悉而安稳的位置，我更愿意主动争取更大的舞台。","weight":1,"required":false},{"id":"q04","dimensionId":"ambition","poleId":"guard","text":"看到一套行之有效的做法，我更倾向于把它守住、做扎实，而不是急着推翻重来。","weight":1,"required":false},{"id":"q05","dimensionId":"strategy","poleId":"plan","text":"开始一件大事前，我习惯先想清楚步骤、资源和退路。","weight":1,"required":false},{"id":"q06","dimensionId":"strategy","poleId":"snap","text":"信息差不多有六七成时，我就能拍板，边做边调整。","weight":1,"required":false},{"id":"q07","dimensionId":"strategy","poleId":"plan","text":"朋友遇到难题时，我常常先帮对方分析各种选择的利弊。","weight":1,"required":false},{"id":"q08","dimensionId":"strategy","poleId":"snap","text":"计划赶不上变化时，我往往能很快抓住当下最该做的那一步。","weight":1,"required":false},{"id":"q09","dimensionId":"tempo","poleId":"rapid","text":"一旦确定了目标，我希望尽快看到进展，不喜欢拖着。","weight":1,"required":false},{"id":"q10","dimensionId":"tempo","poleId":"steady","text":"比起一时的速度，我更在意事情能不能长久、稳妥地做好。","weight":1,"required":false},{"id":"q11","dimensionId":"tempo","poleId":"rapid","text":"当机会窗口出现时，我会倾向先抓住，再补细节。","weight":1,"required":false},{"id":"q12","dimensionId":"tempo","poleId":"steady","text":"在重要的事情上，我宁愿多花一点时间准备，也不想仓促上阵。","weight":1,"required":false},{"id":"q13","dimensionId":"leadership","poleId":"rule","text":"团队里有人没达到标准时，我会先把规则和底线讲清楚。","weight":1,"required":false},{"id":"q14","dimensionId":"leadership","poleId":"bond","text":"身边人情绪不对时，我通常很快就能察觉，并愿意先听对方说。","weight":1,"required":false},{"id":"q15","dimensionId":"leadership","poleId":"rule","text":"即使关系不错，该批评的时候我也不会含糊过去。","weight":1,"required":false},{"id":"q16","dimensionId":"leadership","poleId":"bond","text":"与其靠命令让大家服从，我更愿意通过信任和情义把人聚在一起。","weight":1,"required":false},{"id":"q17","dimensionId":"art","poleId":"unorthodox","text":"遇到难题时，比起沿用成熟做法，我更愿意先试试有没有别人没想到的巧办法。","weight":1,"required":false},{"id":"q18","dimensionId":"art","poleId":"orthodox","text":"我做事更相信扎实的基本功和清楚的章法，不太愿意把成败押在奇招上。","weight":1,"required":false},{"id":"q19","dimensionId":"art","poleId":"unorthodox","text":"听到“这不合常规”时，我反而更想看看它能不能走通。","weight":1,"required":false},{"id":"q20","dimensionId":"art","poleId":"orthodox","text":"在我看来，把基本动作做到位，比偶尔灵光一现更可靠。","weight":1,"required":false},{"id":"q21","dimensionId":"temperament","poleId":"outgoing","text":"遇到不认同的事，我通常很难憋住，会把态度直接表现出来。","weight":1,"required":false},{"id":"q22","dimensionId":"temperament","poleId":"reserved","text":"在不太熟悉的人面前，我通常会先观察，不急着表达自己的情绪。","weight":1,"required":false},{"id":"q23","dimensionId":"temperament","poleId":"outgoing","text":"我高兴或生气时，身边的人一般很容易就能看出来。","weight":1,"required":false},{"id":"q24","dimensionId":"temperament","poleId":"reserved","text":"即使心里有很多想法，我也更习惯想清楚之后，再挑重点说。","weight":1,"required":false},{"id":"q25","dimensionId":"ambition","poleId":"edge","text":"有机会从头做一个新项目时，我会比接手成熟业务更兴奋。","weight":1,"required":false},{"id":"q26","dimensionId":"strategy","poleId":"plan","text":"面对一团乱麻的事情，我会先找出其中的顺序和因果关系。","weight":1,"required":false},{"id":"q27","dimensionId":"tempo","poleId":"rapid","text":"我做事喜欢趁热打铁，有了想法就尽快动手，不喜欢把事情搁太久。","weight":1,"required":false},{"id":"q28","dimensionId":"leadership","poleId":"rule","text":"分工时，我通常会把每个人的职责和交付标准先说清楚。","weight":1,"required":false},{"id":"q29","dimensionId":"art","poleId":"unorthodox","text":"如果一件事反复做不成，我会先停下来，换一种完全不同的做法。","weight":1,"required":false},{"id":"q30","dimensionId":"temperament","poleId":"outgoing","text":"在团队里，我常常是那个主动暖场、先开口打破沉默的人。","weight":1,"required":false}],"profiles":[{"id":"profile-01","match":{"ambition":"edge","strategy":"plan","tempo":"rapid","leadership":"rule","art":"orthodox","temperament":"reserved"},"name":"李靖","text":"你像李靖：眼光放得远，落子却很少靠冲动。你不排斥奇招，但更相信把基本功、章法和退路都做扎实，再在关键时刻突然提速，把准备好的方案稳稳落地。你对结果有高要求，也不怕承担拍板的压力。\n\n你的可靠来自“算得清”和“做得快”。只是别让高标准变成对同伴的苛责：把判断依据讲出来，给身边人一点跟上节奏的时间，你的决断会更有号召力。"},{"id":"profile-02","match":{"ambition":"edge","strategy":"plan","tempo":"rapid","leadership":"bond","art":"orthodox","temperament":"reserved"},"name":"卫青","text":"你像卫青：温和、低调，却绝不是没有锋芒。你愿意把功劳分给同行的人，把压力留给自己；面对大目标，你会按部就班地筹划，也敢在时机成熟时果断出击。你不太依赖花哨招数，更相信把人带好、把每一步走稳，才是真正的底气。\n\n你常用信任而不是威压带动别人，所以大家愿意跟你走远路。偶尔也要把自己的需要说出来。你不必总做那个体谅所有人的大人，被照顾同样不会削弱你的力量。"},{"id":"profile-03","match":{"ambition":"edge","strategy":"plan","tempo":"steady","leadership":"rule","art":"orthodox","temperament":"reserved"},"name":"王翦","text":"你像王翦：不打没把握的仗，也不被旁人的催促带乱节奏。你相信真正的效率，是把资源、步骤和退路都安排妥当后的一锤定音；宁可前期慢一点，也不肯拿结果去赌。\n\n你原则清楚，做事有章法，常给人一种“交给你就稳了”的安心感。留意别把谨慎变成迟迟不出手：当准备已经足够，记得给自己一个明确的启动时刻。"},{"id":"profile-04","match":{"ambition":"edge","strategy":"plan","tempo":"steady","leadership":"bond","art":"orthodox","temperament":"reserved"},"name":"徐达","text":"你像徐达：稳，是你的锋芒。你擅长把宏大的目标拆成一步步可走的路，也愿意听不同意见、照顾同行者的状态。你不急着抢功，却常是最后把事情真正做成的人。\n\n你待人宽厚，要求却不含糊，所以身边人既信任你，也愿意配合你。别总把责任默默揽到自己肩上；适时求助、适当露怯，会让你的稳重多一点松弛。"},{"id":"profile-05","match":{"ambition":"edge","strategy":"snap","tempo":"rapid","leadership":"rule","art":"unorthodox","temperament":"reserved"},"name":"霍去病","text":"你像霍去病：机会出现时，你的反应比犹豫更快。你不爱照本宣科，更相信现场、直觉和速度；一旦认定方向，就敢把节奏拉到最大，用结果证明自己。\n\n你的果断和锐气很有感染力，也容易在人群里脱颖而出。只是走得快时，别忘了回头看看队伍有没有跟上。给伙伴多一点解释和耐心，你的锋芒会从“一个人很快”变成“一群人很远”。"},{"id":"profile-06","match":{"ambition":"edge","strategy":"snap","tempo":"rapid","leadership":"bond","art":"unorthodox","temperament":"reserved"},"name":"狄青","text":"你像狄青：平时话不多，到了关键时刻却敢第一个站出来。你行动干脆，不喜欢空谈，也很懂得用出其不意的办法打破僵局；同时愿意把荣誉分给一起拼过的人。\n\n你身上有一种“用实力说话”的踏实感，也有让人愿意追随的义气。需要留意的是，别总把压力藏在一句“没事”后面；偶尔示弱、求助，并不会动摇你的可靠。"},{"id":"profile-07","match":{"ambition":"edge","strategy":"snap","tempo":"steady","leadership":"rule","art":"unorthodox","temperament":"reserved"},"name":"秦良玉","text":"你像秦良玉：认定该做的事，就会立刻扛起来，而且不轻易半途放下。你既能站出来拿主意，也耐得住长期的责任；别人按旧例走时，你也敢用自己的办法破局，对人对己都有清楚的标准。\n\n你的坚定常让身边人感到安心，也容易习惯“我来就好”。别忘了，真正的坚强也包括分配任务、允许自己休息。把标准说出来，而不是一个人硬撑，你会走得更远。"},{"id":"profile-08","match":{"ambition":"edge","strategy":"snap","tempo":"steady","leadership":"bond","art":"orthodox","temperament":"reserved"},"name":"岳飞","text":"你像岳飞：心里有一把很清楚的尺，既知道自己要往哪里去，也在意一路上的人是否被善待。你做事扎实，关键时刻敢拍板，更相信把基本功练到极致才是正途；对人真诚，所以别人愿意把后背交给你。\n\n你不太喜欢计较个人得失，更在意事情本身是否值得。这样的你很有凝聚力，但也容易委屈自己。记得把边界说清楚：照顾别人与照顾自己，从来不是一道单选题。"},{"id":"profile-09","match":{"ambition":"guard","strategy":"plan","tempo":"rapid","leadership":"rule","art":"unorthodox","temperament":"outgoing"},"name":"戚继光","text":"你像戚继光：目标感很强，但你的出发点常常是“把该守的东西护稳”。你擅长把大问题拆成可训练的步骤，找到最合适的工具和方法；一旦阵脚站稳，出手又快又准。\n\n你重视纪律，也相信准备能给人真正的底气。别人可能先看到你的严格，相处久了才会明白，你是在为所有人的安全兜底。偶尔把关心说出口，你的可靠会更容易被感受到。"},{"id":"profile-10","match":{"ambition":"guard","strategy":"plan","tempo":"rapid","leadership":"bond","art":"unorthodox","temperament":"outgoing"},"name":"周瑜","text":"你像周瑜：不止有灵气，更有把灵气落地的本事。你善于看清形势、借势而为，能在纷乱中迅速找到关键的一步；对人则大方坦荡，愿意欣赏并成就比自己更优秀的人。\n\n你的节奏明快，心里却装着大局和同伴。不要因为自己总能撑住，就忽略疲惫的信号。允许别人替你分担一些，你的从容会保持得更久。"},{"id":"profile-11","match":{"ambition":"guard","strategy":"plan","tempo":"steady","leadership":"rule","art":"orthodox","temperament":"reserved"},"name":"孙武","text":"你像孙武：越想赢，越不会急着出手。你习惯先检查自己的破绽，把能准备的部分做到位，再耐心等待合适的时机。你重规则、讲方法，相信真正的高明是不战而屈人之兵。\n\n你的冷静让人信服，但过度推演有时也会让你错过窗口。给思考设一个截止点：当胜算已经偏向你，就允许自己迈出那一步。"},{"id":"profile-12","match":{"ambition":"guard","strategy":"plan","tempo":"steady","leadership":"bond","art":"orthodox","temperament":"reserved"},"name":"诸葛亮","text":"你像诸葛亮：别人看见的是你的周全，身边的人更能感受到你的用心。你愿意为一项认定的事业守住长期主义，做事重规划、有耐心，也懂得用真诚和公道凝聚人。\n\n你常常想得比别人多一步，也容易把责任默默揽下。记得，周到不是替所有人做决定；把信任交出去，给别人留出成长的位置，你会轻松许多。"},{"id":"profile-13","match":{"ambition":"guard","strategy":"snap","tempo":"rapid","leadership":"rule","art":"unorthodox","temperament":"reserved"},"name":"李光弼","text":"你像李光弼：越是在压力大的时候，越能迅速抓住重点。你不太说漂亮话，更习惯用行动稳住局面；也常有出其不意的巧思，越是硬仗，越能变中求胜。你对纪律和效率都有很高的要求。\n\n你不怕硬仗，是团队里的定心丸。只是你对自己往往比对别人更严，容易绷得太紧。偶尔把紧绷松一松，听听同伴的想法，并不会削弱你的判断力。"},{"id":"profile-14","match":{"ambition":"guard","strategy":"snap","tempo":"rapid","leadership":"bond","art":"unorthodox","temperament":"reserved"},"name":"谢玄","text":"你像谢玄：平时沉得住气，关键时刻又敢果断出手。你不喜欢无谓的消耗，擅长先稳住阵脚，再抓住对方的空隙迅速反击；对信任的人，你愿意把资源和机会都拿出来分享。\n\n你的沉稳与温度并不冲突，反而让身边人更敢把重要的事交给你。别因为习惯了体谅，就把不满都咽回去。温和而明确地表达立场，是你的另一种力量。"},{"id":"profile-15","match":{"ambition":"guard","strategy":"snap","tempo":"steady","leadership":"rule","art":"orthodox","temperament":"reserved"},"name":"蒙恬","text":"你像蒙恬：认准一件事，就愿意长期把它做成一道让人安心的屏障。你话不一定多，执行力却很强；你对自己和队伍都有清楚的要求，也能耐住漫长的建设和重复。\n\n你给人一种沉稳、守诺、靠得住的感觉。你对自己要求高，有时也会显得不够灵活。记得偶尔抬头看看方向：守住值得守的，放下已经过时的，你的坚持才更有价值。"},{"id":"profile-16","match":{"ambition":"guard","strategy":"snap","tempo":"steady","leadership":"bond","art":"orthodox","temperament":"outgoing"},"name":"郭子仪","text":"你像郭子仪：能扛大事，也能容人。你心里重视的是把事情稳住、把人心聚拢；该拿主意的时候不退缩，面对分歧时又愿意留有余地，不把关系逼到墙角。\n\n你身上有一种让人放心的宽厚，往往能把不同的人拉到同一张桌前；你更愿意靠信誉和实打实的担当服人，而不是靠一时的手段。别把“顾全大局”变成习惯性委屈自己。你的感受同样重要，说出来，别人才能更好地与你并肩。"},{"id":"profile-17","match":{"ambition":"edge","strategy":"plan","tempo":"rapid","leadership":"rule","art":"unorthodox","temperament":"reserved"},"name":"韩信","text":"你像韩信：别人还在按常理推演时，你已经看见了那条没人走过的路。你善于谋划全局，也能在关键时刻果断提速；越是被低估，越能用结果让所有人心服。\n\n你的脑子转得快，手上也不慢，是天生的破局者。只是聪明人容易把一切算尽，偶尔也要允许别人参与你的计划；把功劳分出去，你的舞台会更大。"},{"id":"profile-18","match":{"ambition":"edge","strategy":"plan","tempo":"rapid","leadership":"bond","art":"unorthodox","temperament":"reserved"},"name":"李勣","text":"你像李勣：心里有长远盘算，行动却一点不拖沓。你善于根据局势变换打法，不迷信某一种套路；打了胜仗，也愿意把好处分给一起拼命的人。\n\n你有很强的适应力，能在不同环境里找到自己的位置。只是太会权衡，有时会让别人猜不透你的真实想法；偶尔把在意和期待直接说出口，关系会更近一步。"},{"id":"profile-19","match":{"ambition":"edge","strategy":"plan","tempo":"steady","leadership":"rule","art":"unorthodox","temperament":"outgoing"},"name":"吴起","text":"你像吴起：不满足于照旧例做事，总想找到更有效的办法。你既有长远的规划，也肯下笨功夫把队伍和制度一点点练出来；标准严格，执行起来不打折扣。\n\n你相信规则和训练能改变一支队伍，也相信自己能改变局面。只是对自己和别人都太严，容易让人觉得不好靠近。偶尔肯定一下别人的进步，你的改革会走得更顺。"},{"id":"profile-20","match":{"ambition":"edge","strategy":"plan","tempo":"steady","leadership":"bond","art":"unorthodox","temperament":"outgoing"},"name":"马援","text":"你像马援：心里总有一片还没走完的边疆。你会在出发前把地形和资源推演清楚，也能用别人没想到的办法解决难题；对同伴大方，对自己却始终不肯服老。\n\n你身上有老将般的韧劲，越到后面越能扛事。只是别把所有责任都往自己肩上放，偶尔接受别人的照顾，并不会削弱你的英雄气。"},{"id":"profile-21","match":{"ambition":"edge","strategy":"snap","tempo":"rapid","leadership":"rule","art":"orthodox","temperament":"outgoing"},"name":"关羽","text":"你像关羽：重情重义，认定方向就全力以赴。你不太喜欢绕弯子，关键时刻敢于正面担当，做事有自己的原则和章法；越是被信任，你越想给出一个漂亮的交代。\n\n你身上有很强的号召力，也容易因为自信而听不进不同意见。真正的强大，不只是在人前站得稳，也包括在该低头时承认判断有误。把骄傲收一收，你的忠勇会更让人心服。"},{"id":"profile-22","match":{"ambition":"edge","strategy":"snap","tempo":"rapid","leadership":"bond","art":"orthodox","temperament":"outgoing"},"name":"常遇春","text":"你像常遇春：天生行动派，越是有挑战的场面，越能激发出你的斗志。你不喜欢在犹豫里耗时间，也愿意照顾身边的人；你相信堂堂正正地拼一把，比什么花招都管用。\n\n你的勇气很能带动人，只是冲得太快时，容易忽略细节和疲惫。学会在开跑前多问一句“大家准备好了吗”，你的冲锋会让整支队伍更有底气。"},{"id":"profile-23","match":{"ambition":"edge","strategy":"snap","tempo":"steady","leadership":"rule","art":"orthodox","temperament":"outgoing"},"name":"左宗棠","text":"你像左宗棠：看准了一件大事，就愿意一步一步把它做成。你性子刚直，做事讲章法，既敢在高处拍板，也愿意花时间把粮草、路线和人心都算清楚。\n\n你的意志力很强，常能在别人想退的时候再往前推一把。只是硬气久了，也要留意别把不同意见都当成阻力。容得下慢一点的声音，你的大局会更完整。"},{"id":"profile-24","match":{"ambition":"edge","strategy":"snap","tempo":"steady","leadership":"bond","art":"unorthodox","temperament":"outgoing"},"name":"冯子材","text":"你像冯子材：平时不声不响，关键时刻却敢第一个站出来。你有老将的沉稳，懂得先守住阵脚再寻找机会；也愿意跟大家一起吃苦，所以到了紧要关头，大家愿意跟着你冲。\n\n你的爆发力来自长期的准备和对人的真诚，而不是一时运气。别因为年纪或资历就给自己设限，你积累的经验，正是最值钱的本钱。"},{"id":"profile-25","match":{"ambition":"guard","strategy":"plan","tempo":"rapid","leadership":"rule","art":"orthodox","temperament":"reserved"},"name":"李牧","text":"你像李牧：不急着一开始就证明自己，而是先把防线、规矩和节奏都安排好。你舍得用时间换更大的胜算，一旦看准时机，反击又快又准；原则感很强，不会轻易被外界情绪带跑。\n\n你沉稳，却不是没有脾气；你守成，却不是不敢出手。只是长期扛着责任，容易把弦绷得太紧。记得让可信的人分担，你才能把这盘棋下得更久。"},{"id":"profile-26","match":{"ambition":"guard","strategy":"plan","tempo":"rapid","leadership":"bond","art":"orthodox","temperament":"reserved"},"name":"曹彬","text":"你像曹彬：做事有分寸，待人存仁心。你习惯先想清楚再行动，该推进时也不拖泥带水；比起炫耀战功，你更在意事情办得是否妥当、有没有伤及无辜。\n\n你是那种让上级放心、让同伴安心的稳当人。只是太讲分寸，有时会让自己显得过分克制。该争取的机会和该表达的立场，也可以坦坦荡荡地说出来。"},{"id":"profile-27","match":{"ambition":"guard","strategy":"plan","tempo":"steady","leadership":"rule","art":"unorthodox","temperament":"outgoing"},"name":"田单","text":"你像田单：越是被逼到墙角，越能想出别人想不到的办法。你懂得等待，也懂得先用巧劲瓦解对手的优势；平时不显山露水，一旦出手，往往能改变整个局面。\n\n你的灵感不是天马行空，而是从现实里长出来的。别怕自己的想法听起来“不按常理”，只要把执行的细节补上，你的奇思就能变成真正的转机。"},{"id":"profile-28","match":{"ambition":"guard","strategy":"plan","tempo":"steady","leadership":"bond","art":"unorthodox","temperament":"reserved"},"name":"陆逊","text":"你像陆逊：看起来温和，心里却很有主意。你擅长等待，也愿意听不同人的意见，再在局面变化时找到最合适的破局点；你不靠嗓门压人，而靠判断和分寸赢得信任。\n\n你的力量像水，平时安静，遇到阻碍会绕路继续向前。只是别把“顾全大局”变成一味退让。该坚持的立场，也可以用温和但坚定的方式说出来。"},{"id":"profile-29","match":{"ambition":"guard","strategy":"snap","tempo":"rapid","leadership":"rule","art":"orthodox","temperament":"outgoing"},"name":"韩世忠","text":"你像韩世忠：骨子里有一股不服输的正气，看见不平的事很难袖手旁观。你做事果断，关键时刻敢顶上去；带队伍既讲原则，也愿意为同伴撑腰。\n\n你的直率让人信任，有时也会让自己吃亏。不是每场仗都要第一个冲上去；把力气留给真正重要的事，你的勇敢会更有分量。"},{"id":"profile-30","match":{"ambition":"guard","strategy":"snap","tempo":"rapid","leadership":"bond","art":"orthodox","temperament":"reserved"},"name":"虞允文","text":"你像虞允文：平时可能不显山露水，但局面越乱，你越能迅速找到自己能做的事。你愿意站出来凝聚大家，也能在压力下果断拍板；你相信正道上凝聚起来的人心，比一时的奇招更可靠。\n\n你的责任感很强，常会在没人招呼的时候主动补位。只是不要把整个世界都扛在自己肩上；信任同伴、分派任务，也是领导力的一部分。"},{"id":"profile-31","match":{"ambition":"guard","strategy":"snap","tempo":"steady","leadership":"rule","art":"unorthodox","temperament":"reserved"},"name":"韦孝宽","text":"你像韦孝宽：守得住，也想得出。你擅长在有限的条件下把防守做到极致，对细节和规矩有要求；面对对手的新招，你总能很快找到化解的方法。\n\n你不喜欢把命运交给别人，宁可多做几手准备。只是长期警惕会让人疲惫；在安全的时候允许自己放松一下，你的机敏会保持得更久。"},{"id":"profile-32","match":{"ambition":"guard","strategy":"snap","tempo":"steady","leadership":"bond","art":"unorthodox","temperament":"outgoing"},"name":"王坚","text":"你像王坚：认准要守的东西，就会和身边的人一起扛到底。你有自己的判断，不是只会硬拼；在漫长的压力里，你懂得稳住人心、寻找新办法，绝不轻易交出主动权。\n\n你的坚定能给人希望，但也要记得，坚守不等于凡事都自己硬扛。让更多人参与进来，把各自的长处用上，你的阵地会更加牢固。"},{"id":"profile-33","match":{"ambition":"edge","strategy":"plan","tempo":"rapid","leadership":"rule","art":"orthodox","temperament":"outgoing"},"name":"乐毅","text":"你像乐毅：既有大格局，也愿意把每一步安排明白。你看准机会就敢联合更多人一起行动，推进得快，要求也严；而且不太掩饰自己的抱负，别人很容易被你的热情和信心感染。\n\n你懂得借助他人的力量，而不是一个人硬扛。只是并非每个人都会一直理解你的选择；遇到误解时，把理由和打算说清楚，比闷头证明更重要。"},{"id":"profile-34","match":{"ambition":"edge","strategy":"plan","tempo":"rapid","leadership":"bond","art":"orthodox","temperament":"outgoing"},"name":"薛仁贵","text":"你像薛仁贵：有真本事，也不怕让人看见。你行动快、判断准，喜欢用干净漂亮的结果说话；对同伴大方，遇到大场面反而更能激发出你的斗志。\n\n你的自信很有感染力，只是别让“赢得漂亮”变成必须完成的任务。偶尔低调一点、把舞台留给同伴，你的号召力反而会更强。"},{"id":"profile-35","match":{"ambition":"edge","strategy":"plan","tempo":"steady","leadership":"rule","art":"orthodox","temperament":"outgoing"},"name":"王韶","text":"你像王韶：看问题看得远，做起事来又肯下笨功夫。你不会只停留在想法上，而是会把目标拆成可以推进的步骤；有了成绩也不藏着，愿意让更多人看见你的判断。\n\n你的能量和企图心都很强，只是别把节奏拉得太满。给团队留出学习和试错的空间，你的开拓才会真正扎下根。"},{"id":"profile-36","match":{"ambition":"edge","strategy":"plan","tempo":"steady","leadership":"bond","art":"orthodox","temperament":"outgoing"},"name":"李孝恭","text":"你像李孝恭：待人大方、性情爽朗，很会聚拢一批愿意一起做事的人。你心里有清楚的目标，但不会把每一步都算得死死的；该借力时借力，该拍板时也不含糊。\n\n你的宽厚很容易换来信任，只是别把“好说话”变成没有边界。重要的原则提前讲明白，你的亲和力才不会被人误读成软弱。"},{"id":"profile-37","match":{"ambition":"edge","strategy":"snap","tempo":"rapid","leadership":"rule","art":"unorthodox","temperament":"outgoing"},"name":"项羽","text":"你像项羽：气场强，行动快，认定的事就要立刻去做。你不喜欢在算计里绕圈子，更相信勇气、实力和现场爆发力；你的真性情很容易点燃身边的人。\n\n你的豪气能让人愿意追随，但太相信自己的力量时，也容易听不进逆耳的话。真正的强大不是从不失败，而是在该转弯时肯停下来听一听。懂得把舞台分给同伴，你的霸王气会走得更远。"},{"id":"profile-38","match":{"ambition":"edge","strategy":"snap","tempo":"rapid","leadership":"bond","art":"unorthodox","temperament":"outgoing"},"name":"祖逖","text":"你像祖逖：一旦认准目标，就恨不得马上动身。你胆子大、动作快，遇到机会敢第一个站出来；同时很懂得聚拢人心，不是只会一个人往前冲。\n\n你的热情很有感染力，能让大家愿意跟着你干。只是别因为太急着看到结果，就忽略了节奏和后续安排；把决心变成可持续的计划，你会走得更远。"},{"id":"profile-39","match":{"ambition":"edge","strategy":"snap","tempo":"steady","leadership":"rule","art":"unorthodox","temperament":"outgoing"},"name":"邓艾","text":"你像邓艾：敢想别人不敢想的路，也肯在出发前把粮草、地形和时机算清楚。你不喜欢拖泥带水，一旦看准就大胆推进；对自己要求很严，也从不掩饰想做成大事的野心。\n\n你的底气来自“敢赌”加“有准备”。只是太相信自己时，容易变得急于证明，忘了给合作的人留位置。把锋芒收一分，你的奇谋会更容易被接受。"},{"id":"profile-40","match":{"ambition":"edge","strategy":"snap","tempo":"steady","leadership":"bond","art":"orthodox","temperament":"outgoing"},"name":"郑成功","text":"你像郑成功：既有敢闯敢拼的胆气，也有把一件事做长久的耐心。你认定的大方向不会轻易改，遇到困难时能稳住阵脚；对同伴讲义气，情绪和态度也从不藏着掖着。\n\n你的坚定很有凝聚力，但别让“必须赢”的念头挤掉所有休息和退路。允许自己慢一点、听听不同的建议，你的长线布局会更稳。"},{"id":"profile-41","match":{"ambition":"guard","strategy":"plan","tempo":"rapid","leadership":"rule","art":"unorthodox","temperament":"reserved"},"name":"吴玠","text":"你像吴玠：看起来沉稳寡言，心里却一直在盘算怎么把局面守住。你擅长借地形、借时机，以静制动，出手时又准又狠；平时规矩清楚，关键时刻更能沉得住气。\n\n你不怕打硬仗，也不爱张扬功劳。只是长期处在压力里，容易把每根弦都绷紧。给可信的人多一点信任和空间，你的防线会更稳固。"},{"id":"profile-42","match":{"ambition":"guard","strategy":"plan","tempo":"rapid","leadership":"bond","art":"unorthodox","temperament":"reserved"},"name":"孟珙","text":"你像孟珙：平时不显山露水，局面一紧，却总能迅速出现在最需要你的地方。你善于通盘筹划，能根据对手的变化调整办法；对同伴体恤，对责任却从不推辞。\n\n你的可靠让人安心，但也常常把自己放到最后。别把所有救火的任务都揽下，培养更多人一起扛，你的布局才能更长久。"},{"id":"profile-43","match":{"ambition":"guard","strategy":"plan","tempo":"steady","leadership":"rule","art":"orthodox","temperament":"outgoing"},"name":"周亚夫","text":"你像周亚夫：原则清楚，认定该守的规矩绝不松口。你做事喜欢先稳住基本面，再等对手露出破绽；不追求花哨，也不太愿意为了讨好别人而改变立场。\n\n你的刚直让人服气，有时也会让自己碰壁。坚持原则不等于拒绝沟通；把“为什么”说清楚，你的硬气会更容易被理解。"},{"id":"profile-44","match":{"ambition":"guard","strategy":"plan","tempo":"steady","leadership":"bond","art":"orthodox","temperament":"outgoing"},"name":"鲁肃","text":"你像鲁肃：待人豪爽，心里装的却是长远的格局。你不喜欢为一点小利撕破脸，更愿意把朋友搞得多多的、把对手搞得少少的；看上去大气随和，关键时刻却很有主见。\n\n你的慷慨和坦诚很得人心，但别默认所有人都和你一样直来直去。涉及底线的事，提前把规则说清楚，你的善意才不会被消耗。"},{"id":"profile-45","match":{"ambition":"guard","strategy":"snap","tempo":"rapid","leadership":"rule","art":"unorthodox","temperament":"outgoing"},"name":"张辽","text":"你像张辽：气场强，反应快，越是危急的场面，越能爆发出惊人的行动力。你看准时机就敢先发制人，也镇得住场子；平时带队伍，原则和威严都不缺。\n\n你的果断很能提振士气，但别让速度掩盖了准备。真正的名将，不只敢冲，也懂得在冲锋前把队伍带稳、把后路留好。"},{"id":"profile-46","match":{"ambition":"guard","strategy":"snap","tempo":"rapid","leadership":"bond","art":"unorthodox","temperament":"outgoing"},"name":"俞大猷","text":"你像俞大猷：有真本事，也有真性情。你愿意花时间打磨一门硬功夫，局面需要时又能迅速出手；对同伴不摆架子，遇到不公也敢于直言。\n\n你的才华和直率都藏不住，只是有时候太讲道理，反而容易和现实碰硬。把原则放进更灵活的表达里，你的影响力会更大。"},{"id":"profile-47","match":{"ambition":"guard","strategy":"snap","tempo":"steady","leadership":"rule","art":"orthodox","temperament":"outgoing"},"name":"于谦","text":"你像于谦：平时不争不抢，真正到了大事面前，却敢站出来扛最重的担子。你讲原则、重清白，做决定以大局为先，不太会被个人的进退得失绑住。\n\n你的担当让人敬佩，但也别总把自己放在最后。守住底线不等于凡事都独自承受；学会求助，才能让更多人一起守住重要的事。"},{"id":"profile-48","match":{"ambition":"guard","strategy":"snap","tempo":"steady","leadership":"bond","art":"orthodox","temperament":"reserved"},"name":"羊祜","text":"你像羊祜：看上去温和低调，心里却有非常清楚的长期打算。你愿意用时间和诚意去换来信任，不急着抢一时之功；该做决定时，也能稳稳地把方向定下来。\n\n你的耐心和善意很珍贵，但别让低调变成把所有功劳都让出去。该属于你的位置和成果，也可以坦然接住。"},{"id":"profile-49","match":{"ambition":"edge","strategy":"plan","tempo":"rapid","leadership":"rule","art":"unorthodox","temperament":"outgoing"},"name":"陈汤","text":"你像陈汤：胆子大、脑子快，不甘心只按部就班地等机会。你愿意为了大目标承担风险，也敢在别人犹豫时先斩后奏；你的豪言不是空话，背后往往有一套自己的盘算。\n\n你的魄力能打开局面，但越有大动作，越要记得程序、队友和退路。把冒险留在关键处，把沟通做在前面，你的传奇才不会折在细节上。"},{"id":"profile-50","match":{"ambition":"edge","strategy":"plan","tempo":"rapid","leadership":"bond","art":"unorthodox","temperament":"outgoing"},"name":"班超","text":"你像班超：脑子活、胆子大，还很会看人、交朋友。你愿意到陌生的地方闯一闯，遇到险局时既敢冒险，也懂得借势和谈判；你身上有一种让人愿意跟着走的豪气。\n\n你适应力强，但长期在外面扛事，也别忘了照顾自己的疲惫。懂得向同伴和后方求助，你的远行会更稳。"},{"id":"profile-51","match":{"ambition":"edge","strategy":"plan","tempo":"steady","leadership":"rule","art":"unorthodox","temperament":"reserved"},"name":"陈庆之","text":"你像陈庆之：外表温和、话不多，一旦开始做事却很有章法。你善于在别人没注意的地方做准备，也能在复杂局面里找到出奇制胜的那一步；纪律和分寸感都很强。\n\n你习惯用成绩说话，不善于为自己争辩。只是别让低调变成沉默的委屈；重要的时候，把你的判断和需要说出来。"},{"id":"profile-52","match":{"ambition":"edge","strategy":"plan","tempo":"steady","leadership":"bond","art":"unorthodox","temperament":"reserved"},"name":"李愬","text":"你像李愬：不急于出手，却会把对手的脾气、弱点和时机一点点摸清。你看上去平和好说话，心里很有主见；越到关键时刻，越能用别人想不到的办法解决问题。\n\n你的耐心和巧思往往一招制胜。只是别把所有计划都藏在心里，让同伴知道你的方向，他们才能更好地配合。"},{"id":"profile-53","match":{"ambition":"edge","strategy":"snap","tempo":"rapid","leadership":"rule","art":"orthodox","temperament":"reserved"},"name":"赵云","text":"你像赵云：平时安静低调，关键时刻却从不缺席。你行动利落，带着一股干净利落的勇气；做人有原则、有分寸，不会因为外界的声音轻易改变自己认定的方向。\n\n你的可靠让人安心，只是别把所有压力都一个人咽下。你的温柔和顾虑也值得被听见，偶尔主动表达，会让别人更懂你。"},{"id":"profile-54","match":{"ambition":"edge","strategy":"snap","tempo":"rapid","leadership":"bond","art":"orthodox","temperament":"reserved"},"name":"高长恭","text":"你像高长恭：外表温和，内心却有一股不服输的劲。你愿意为在意的人拼命，但平时并不张扬；越是被信任，你越会把责任揽到自己肩上。\n\n你的温柔和勇敢并不矛盾，只是别总把自己放在最后。适当接受关心、表达需求，不会影响你成为别人的英雄。"},{"id":"profile-55","match":{"ambition":"edge","strategy":"snap","tempo":"steady","leadership":"rule","art":"orthodox","temperament":"reserved"},"name":"杜预","text":"你像杜预：既有行动力，也有学者式的深思。你不太喜欢空谈，一旦判断时机成熟，就会把准备落到每一步；别人还在争论时，你已经用冷静的分析给出了答案。\n\n你的能力和自律都很强，只是不必对每件事都要求完美。给意外留一点余地，你的周全反而会更有弹性。"},{"id":"profile-56","match":{"ambition":"edge","strategy":"snap","tempo":"steady","leadership":"bond","art":"unorthodox","temperament":"reserved"},"name":"韦睿","text":"你像韦睿：外表温和，甚至看起来不太像冲锋陷阵的人，但越是硬仗，越能看出你的胆识。你善于在复杂局面里找巧办法，也懂得稳住队伍、把功劳分给大家。\n\n你的低调让人舒服，但别让身体和情绪长期透支。你不需要事事亲为，把重担分出去，你的智慧才能发挥得更久。"},{"id":"profile-57","match":{"ambition":"guard","strategy":"plan","tempo":"rapid","leadership":"rule","art":"orthodox","temperament":"outgoing"},"name":"宗泽","text":"你像宗泽：心里有一团火，看到该守的东西受到威胁，就很难坐视不理。你做事雷厉风行，善于把人心聚拢起来，也敢于一次次把真实想法讲出来。\n\n你的热忱能点燃别人，但也要记得，不是所有事情都能靠一腔热血解决。照顾好自己、留些余地，你的坚持才能走得更远。"},{"id":"profile-58","match":{"ambition":"guard","strategy":"plan","tempo":"rapid","leadership":"bond","art":"orthodox","temperament":"outgoing"},"name":"刘锜","text":"你像刘锜：表面从容，心里随时在盘算下一步。你懂得体恤同伴，也敢在关键时刻亮出锋芒；面对强敌不慌不忙，喜欢用头脑和节奏赢下硬仗。\n\n你的稳重和热情并存，只是别在压力最大时忘了求助。有人替你分担，你的从容才不会变成独自硬撑。"},{"id":"profile-59","match":{"ambition":"guard","strategy":"plan","tempo":"steady","leadership":"rule","art":"unorthodox","temperament":"reserved"},"name":"司马懿","text":"你像司马懿：不急于一时的输赢，更在意最后的成败。你善于隐藏真实想法，耐心观察对手的破绽；该守时能沉住气，该出手时也绝不手软。\n\n你的沉着和布局能力很强，但别让“再等等看”变成错失机会的借口。坦率一点表达自己的目标，会让合作关系少一些猜测。"},{"id":"profile-60","match":{"ambition":"guard","strategy":"plan","tempo":"steady","leadership":"bond","art":"unorthodox","temperament":"outgoing"},"name":"种世衡","text":"你像种世衡：既能脚踏实地把基础建设做好，也懂得用巧办法化解矛盾。你待人热忱、讲信用，愿意和各种人打交道；看起来随和，心里却很有主意。\n\n你的人缘和点子都很多，只是别在每件事上都亲力亲为。把方法教给更多人，你的影响会超出自己的一亩三分地。"},{"id":"profile-61","match":{"ambition":"guard","strategy":"snap","tempo":"rapid","leadership":"rule","art":"orthodox","temperament":"reserved"},"name":"曹玮","text":"你像曹玮：话不多，做事却很有章法。你善于在压力下迅速判断，带队伍纪律清楚，处理问题干净利落；别人可能一开始觉得你严肃，时间久了才会发现你的可靠。\n\n你的冷静和严格是优势，但别把关心总是藏在要求后面。偶尔让人看到你的温度，你的团队会更有凝聚力。"},{"id":"profile-62","match":{"ambition":"guard","strategy":"snap","tempo":"rapid","leadership":"bond","art":"orthodox","temperament":"outgoing"},"name":"陶侃","text":"你像陶侃：出身和起点未必能决定你的终点，你相信靠勤勉和行动可以改变局面。你办事利落，愿意为信任的人撑腰，也懂得把资源用在真正重要的地方。\n\n你的精力旺盛、责任感强，但别把自己累到透支。留一点时间给生活，也让别人有机会替你分担。"},{"id":"profile-63","match":{"ambition":"guard","strategy":"snap","tempo":"steady","leadership":"rule","art":"unorthodox","temperament":"outgoing"},"name":"檀道济","text":"你像檀道济：越到关键时刻，越能稳住阵脚、想出办法。你不太按常理出牌，却又不是盲目冒险；多年的经验和自信，让你在危局中依然有底气。\n\n你的自信能稳定人心，但别让“只有我最行”挡住别人的建议。多给后辈机会，你的本事才能变成一支队伍的本事。"},{"id":"profile-64","match":{"ambition":"guard","strategy":"snap","tempo":"steady","leadership":"bond","art":"unorthodox","temperament":"reserved"},"name":"郭登","text":"你像郭登：平时低调，到了危急关头却非常清醒。你懂得守住底线，也能体谅普通人的难处；面对压力不会慌张，总是先稳住局面，再寻找扭转的机会。\n\n你的冷静常让人忘了你也需要支持。别把所有难处都藏在心里，适当说出你的判断和担忧，别人才能更好地与你并肩。"}],"credits":{"original":{"name":"@某bit","url":"https://space.bilibili.com/30348237","visible":true},"project":{"name":"","url":"","visible":false}}}</script><script id="project-licenses" type="text/plain">MIT License
 
@@ -4883,7 +5456,7 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
 \u4F60\u4E0D\u6025\u7740\u627E\u5230\u552F\u4E00\u7684\u7B54\u6848\u3002\u8D70\u4E00\u8D70\u3001\u804A\u4E00\u804A\u3001\u8BD5\u4E00\u8BD5\uFF0C\u5C31\u662F\u4F60\u7684\u751F\u6D3B\u65B9\u5F0F\u3002`},{id:"profile-bdyn",match:{rhythm:"right",energy:"right",exploration:"right",decision:"right"},name:"\u81EA\u5DF1\u7684\u751F\u6D3B\u7B56\u5C55\u4EBA",text:`\u4F60\u559C\u6B22\u6309\u81EA\u5DF1\u7684\u8282\u594F\uFF0C\u628A\u65E5\u5B50\u8FC7\u5F97\u6709\u6761\u7406\u3002\u4E00\u672C\u7FFB\u8FC7\u5F88\u591A\u904D\u7684\u4E66\u3001\u4E00\u9879\u575A\u6301\u5F88\u4E45\u7684\u7231\u597D\uFF0C\u90FD\u6709\u8BA9\u4F60\u5B89\u5FC3\u7684\u529B\u91CF\u3002
 
 \u4F60\u4E0D\u9700\u8981\u628A\u6BCF\u4E00\u5929\u586B\u6EE1\u3002\u7559\u51FA\u4E00\u6BB5\u5B8C\u6574\u7684\u65F6\u95F4\uFF0C\u4E13\u6CE8\u505A\u559C\u6B22\u7684\u4E8B\u60C5\uFF0C\u5C31\u5DF2\u7ECF\u5F88\u597D\u3002`}],credits:{original:{name:"@\u67D0bit",url:"https://space.bilibili.com/30348237",visible:!0},project:{name:"\u4F60\u7684\u540D\u5B57",url:"",visible:!0}}};var Ia=Ne(kt(),1);function zC({error:e}){let{tr:a}=ja();return(0,Ia.jsxs)("main",{className:"fatal-error",children:[(0,Ia.jsx)("h1",{children:a("\u6682\u65F6\u65E0\u6CD5\u6253\u5F00\u8FD9\u4E2A\u6D4B\u8BD5")}),(0,Ia.jsx)("p",{children:a(e.messages||e.message)}),(0,Ia.jsx)("p",{children:a("\u8BF7\u91CD\u65B0\u6253\u5F00\u539F\u59CB HTML\uFF0C\u6216\u68C0\u67E5\u914D\u7F6E\u6587\u4EF6\u3002")}),(0,Ia.jsx)("button",{className:"button primary",onClick:()=>location.reload(),children:a("\u91CD\u65B0\u52A0\u8F7D")})]})}var zc=class extends Pt.Component{state={error:null};static getDerivedStateFromError(a){return{error:a}}render(){return this.state.error?(0,Ia.jsx)(zC,{error:this.state.error}):this.props.children}};function BC(){let[e]=(0,Pt.useState)(()=>Xr(document.getElementById("project-config")?.textContent||JSON.stringify(_L))),[a,t]=(0,Pt.useState)(()=>e.settings.showEditor&&location.hash==="#/editor"?"editor":"site"),[l,u]=(0,Pt.useState)({section:"site",id:null}),[o,n]=(0,Pt.useState)(null);(0,Pt.useEffect)(()=>{document.title=e.site.title;let r=()=>t(e.settings.showEditor&&location.hash==="#/editor"?"editor":"site");return window.addEventListener("hashchange",r),()=>window.removeEventListener("hashchange",r)},[e]);let i=(r="site",s=null)=>{u({section:r,id:s}),t("editor"),location.hash="/editor"};return a==="editor"?(0,Ia.jsx)(Dc,{published:e,initialSection:l.section,initialId:l.id,onExit:()=>{n(null),t("site"),location.hash="/"},onTrial:r=>{n(r),t("trial"),location.hash="/try"}}):(0,Ia.jsx)(Ac,{config:o||e,onEdit:e.settings.showEditor?i:void 0,onBack:o?()=>i():void 0},o&&a!=="editor"?`trial-${ct(o)}`:ct(e))}(0,VL.createRoot)(document.getElementById("root")).render((0,Ia.jsx)(Y0,{children:(0,Ia.jsx)(zc,{children:(0,Ia.jsx)(BC,{})})}));})();
-</script><script data-jiangxing-theme>window.__QF_DATA__={"site":{"title":"青锋将谱","subtitle":"若在史书里，\n你会是哪位武将？","description":"不用懂兵法，也不用背历史。凭第一感觉回答 30 道小问题，从六个性格坐标里，找到最像你的中国武将。","disclaimer":"本测试为趣味性格倾向探索，不是专业心理测评，也不是对历史人物的完整评价。把它当作一面轻松的镜子就好。","resultIntro":"你的将星坐标","startLabel":"测测我的将星","themeColor":"#2b7564"},"axes":[{"id":"ambition","name":"志向","tiePoleId":"guard","poles":[{"id":"edge","code":"锋","name":"开拓者","description":"你更愿意主动推开新的大门，把目光放在更远的地方。新挑战会让你兴奋，你也更享受从无到有、把版图做大的过程。","watch":"太想向外开拓时，可能低估现有根基和身边人的承受力。","tip":"出发前，先确认身后有人替你守好归途。"},{"id":"guard","code":"盾","name":"守护者","description":"你更愿意守住已经珍视的人、事与根基。让局面稳定、让身边人安心，会给你更持久的力量。","watch":"太想守住安稳时，可能把本来可以尝试的新机会挡在门外。","tip":"在安全范围里，给自己留一次小规模试错的机会。"}]},{"id":"strategy","name":"将略","tiePoleId":"plan","poles":[{"id":"plan","code":"谋","name":"筹谋派","description":"面对复杂局面，你习惯先收集信息、推演几步，再决定怎么出手。想清楚规则与退路，会让你更有底气。","watch":"凡事都想准备周全，容易在反复推演中错过行动的窗口。","tip":"给思考设一个截止点，到了就带着六七成把握先走一步。"},{"id":"snap","code":"断","name":"果决派","description":"你更相信当机立断的力量。信息不必等到十成，抓住最关键的一点，就敢先迈步，再在行动中修正。","watch":"太快下结论时，可能忽略那些需要时间才会浮现的信息。","tip":"拍板前多问一句“还有什么可能”，让判断更有余地。"}]},{"id":"tempo","name":"兵势","tiePoleId":"steady","poles":[{"id":"rapid","code":"疾","name":"迅疾派","description":"你喜欢利落的节奏。目标一旦清楚，就希望尽快看到进展；抓住窗口、迅速推进，会让你格外有精神。","watch":"太追求速度时，容易把耐心和收尾的细节留在身后。","tip":"冲刺之后，记得留一点时间复盘和收尾。"},{"id":"steady","code":"稳","name":"持重派","description":"你更看重持续的积累与扎实的根基。宁可多花一点时间准备，也不愿把结果交给仓促和侥幸。","watch":"太重视稳妥时，可能把节奏拖得过长，让机会悄悄溜走。","tip":"准备到足够好时就出发，不必等到毫无风险。"}]},{"id":"leadership","name":"治军","tiePoleId":"bond","poles":[{"id":"rule","code":"刚","name":"法度派","description":"你重视标准、边界和公平。该说清楚的原则不绕弯，该守住的底线不轻易让步；严明会给你安全感。","watch":"标准太硬时，别人可能只听见你的要求，却感受不到你的在意。","tip":"讲原则的同时，也把关心和判断依据说给对方听。"},{"id":"bond","code":"和","name":"同心派","description":"你更容易留意到人的情绪与处境，也愿意用倾听和体谅凝聚大家。你相信，被理解的人才会真正愿意同行。","watch":"太顾及别人的感受时，可能把该说的“不”咽回肚子里。","tip":"表达边界不等于伤害关系，温和而坚定地拒绝一次试试。"}]},{"id":"art","name":"兵道","tiePoleId":"orthodox","poles":[{"id":"unorthodox","code":"奇","name":"出奇派","description":"遇到难题时，你更愿意换个角度，走一条没人试过的路。你不排斥灵光一现，也擅长用巧劲和变通打开僵局。","watch":"太迷恋巧劲时，可能忽略那些看上去笨、却最有效的基本功。","tip":"奇招之前先把基本功练扎实，巧思才落得下来。"},{"id":"orthodox","code":"正","name":"守正派","description":"你更相信扎实的基本功、清楚的章法和经得起检验的正道。比起押宝奇招，你愿意把该做的事做到位，用实力说话。","watch":"太相信标准答案时，可能错过那些不按常理出现的新解法。","tip":"守正之余，给一个“不合常规”的想法五分钟的试用期。"}]},{"id":"temperament","name":"性情","tiePoleId":"reserved","poles":[{"id":"outgoing","code":"放","name":"外放派","description":"你的情绪和态度比较容易让人看见：欣赏就直说，不满也藏不住。你靠真性情和感染力带动人，也常常是人群里最有存在感的那一个。","watch":"情绪来得太快时，可能在无意间把压力传给了最亲近的人。","tip":"开口之前先数三秒，让真实和分寸一起到场。"},{"id":"reserved","code":"敛","name":"内敛派","description":"你不太习惯把情绪挂在脸上，更愿意先观察、再开口。你沉稳、克制，很多想法会放在心里慢慢成形；别人要多相处一阵，才会发现你的坚定。","watch":"太习惯把感受收起来时，别人会以为你不需要支持。","tip":"挑一个信任的人，把心里的想法说出一小部分。"}]}],"generals":[{"code":"锋谋疾刚正敛","name":"李靖","seal":"靖","dynasty":"唐","title":"唐 · 卫国公","epithet":"风驰电掣的战略家","cardLine":"风驰电掣","tagline":"谋定千里，疾如风雪。","period":"贞观四年 · 定襄","story":"贞观四年，李靖率三千劲骑夜袭定襄，又趁势击破东突厥。他用兵讲究审势与速度，被后世列为大唐名将。","source":"《旧唐书·李靖传》《新唐书·李靖传》"},{"code":"锋谋疾和正敛","name":"卫青","seal":"青","dynasty":"西汉","title":"西汉 · 大司马大将军","epithet":"温和坚定的大将军","cardLine":"温和的大将军","tagline":"温和有度，决胜千里。","period":"元狩四年 · 漠北","story":"卫青七次出击匈奴，漠北之战与霍去病分道进击，重创匈奴主力。他位极人臣而仁善退让，从不以功劳压人。","source":"《史记·卫将军骠骑列传》"},{"code":"锋谋稳刚正敛","name":"王翦","seal":"翦","dynasty":"战国","title":"战国 · 秦国名将","epithet":"不疾不徐的灭国统帅","cardLine":"不疾不徐","tagline":"不疾不徐，一击定局。","period":"战国末 · 伐楚","story":"秦王政伐楚，王翦坚持要六十万大军。抵达前线后，他坚壁不战，让士卒充分休整，待楚军松懈，才一举出击。","source":"《史记·白起王翦列传》"},{"code":"锋谋稳和正敛","name":"徐达","seal":"达","dynasty":"明","title":"明 · 魏国公","epithet":"稳中取胜的开国元勋","cardLine":"稳中取胜","tagline":"稳扎稳打，功高不伐。","period":"洪武元年 · 大都","story":"洪武元年，徐达率明军北伐，攻克元大都，终结元朝在中原的统治。他持重有谋、功高不伐，是明初开国元勋。","source":"《明史·徐达传》"},{"code":"锋断疾刚奇敛","name":"霍去病","seal":"霍","dynasty":"西汉","title":"西汉 · 骠骑将军","epithet":"一往无前的少年骠骑","cardLine":"少年骠骑","tagline":"少年锐气，直取长空。","period":"元狩四年 · 漠北","story":"元狩四年，霍去病率军深入漠北两千余里，封狼居胥山而还。他善用轻骑奔袭，是西汉最耀眼的少年统帅之一。","source":"《史记·卫将军骠骑列传》"},{"code":"锋断疾和奇敛","name":"狄青","seal":"狄","dynasty":"北宋","title":"北宋 · 枢密使","epithet":"夜渡昆仑的铜面将军","cardLine":"夜渡昆仑","tagline":"铜面之下，一往无前。","period":"皇祐五年 · 昆仑关","story":"皇祐五年，狄青征侬智高。他先示弱休整，随后一夜之间越过昆仑关，出敌不意，取得大捷。","source":"《宋史·狄青传》"},{"code":"锋断稳刚奇敛","name":"秦良玉","seal":"玉","dynasty":"明","title":"明 · 总兵官","epithet":"寸心许国的白杆统帅","cardLine":"白杆统帅","tagline":"白杆成阵，寸心许国。","period":"崇祯三年 · 入卫京师","story":"明末，秦良玉率白杆兵转战南北，曾自出家财济饷、入卫京师。《明史》为她单独立传，是其中少见的女性统帅。","source":"《明史·秦良玉传》"},{"code":"锋断稳和正敛","name":"岳飞","seal":"岳","dynasty":"南宋","title":"南宋 · 岳武穆","epithet":"铁纪仁心的岳家军魂","cardLine":"铁纪仁心","tagline":"铁纪护民，丹心向北。","period":"绍兴十年 · 郾城","story":"绍兴十年，岳飞挥师北伐，在郾城、颍昌击败金军主力。岳家军军纪严明，留下“冻死不拆屋，饿死不掳掠”的美名。","source":"《宋史·岳飞传》"},{"code":"盾谋疾刚奇放","name":"戚继光","seal":"戚","dynasty":"明","title":"明 · 抗倭名将","epithet":"守护海疆的练兵大师","cardLine":"守护海疆","tagline":"练兵如绣花，守海如磐石。","period":"嘉靖四十年 · 台州","story":"嘉靖年间，戚继光在浙江、福建抗倭，台州一月九战九胜。他严明军纪、改良兵器与阵法，组建了骁勇的戚家军，并写下“封侯非我意，但愿海波平”。","source":"《明史·戚继光传》"},{"code":"盾谋疾和奇放","name":"周瑜","seal":"瑜","dynasty":"东汉","title":"东汉末年 · 东吴名将","epithet":"借势成局的赤壁统帅","cardLine":"赤壁东风","tagline":"借一夜东风，守一方山河。","period":"建安十三年 · 赤壁","story":"建安十三年，曹操南下。周瑜力主抗曹，与刘备联军在赤壁以火攻大破曹军，奠定了三分天下的基础。","source":"《三国志·吴书·周瑜传》"},{"code":"盾谋稳刚正敛","name":"孙武","seal":"武","dynasty":"春秋","title":"春秋 · 兵圣","epithet":"先胜后战的兵学之祖","cardLine":"兵学之祖","tagline":"先立于不败，再决胜千里。","period":"春秋末期 · 吴国","story":"孙武由齐入吴，以《孙子兵法》见吴王阖闾。他提出“先为不可胜，以待敌之可胜”，把谨慎与计算写进了兵学经典。","source":"《史记·孙子吴起列传》"},{"code":"盾谋稳和正敛","name":"诸葛亮","seal":"亮","dynasty":"蜀汉","title":"蜀汉 · 武乡侯","epithet":"谋深虑远的蜀汉丞相","cardLine":"谋深虑远","tagline":"把每一步，走成底气。","period":"建安十二年 · 隆中","story":"刘备三顾茅庐后，诸葛亮以《隆中对》规划三分之计。此后他治理蜀汉、安抚百姓，又多次北伐，留下“鞠躬尽瘁”的身影。","source":"《三国志·蜀书·诸葛亮传》"},{"code":"盾断疾刚奇敛","name":"李光弼","seal":"弼","dynasty":"唐","title":"唐 · 临淮郡王","epithet":"危城不乱的反击名将","cardLine":"危城反击","tagline":"城在人在，令出如山。","period":"至德年间 · 太原","story":"安史之乱中，史思明等率大军围攻太原。李光弼以少守多，坚守五十余日，又伺机出击，最终大破叛军。","source":"《旧唐书·李光弼传》"},{"code":"盾断疾和奇敛","name":"谢玄","seal":"玄","dynasty":"东晋","title":"东晋 · 康乐县公","epithet":"后发制人的北府统帅","cardLine":"北府奇胜","tagline":"稳住阵脚，再一击而中。","period":"太元八年 · 淝水","story":"太元八年，前秦大军南下。谢玄率以北府兵为主力的东晋军，在淝水之战中抓住战机、果断反击，以少胜多。","source":"《晋书·谢玄传》"},{"code":"盾断稳刚正敛","name":"蒙恬","seal":"恬","dynasty":"秦","title":"秦 · 北疆统帅","epithet":"把边界守成长城的北疆统帅","cardLine":"守边筑城","tagline":"把边界，守成长城。","period":"始皇三十二年 · 河套","story":"秦统一后，蒙恬率三十万大军北逐匈奴，收复河套，并主持修筑长城。他驻守北疆多年，以坚忍与纪律守护边境。","source":"《史记·蒙恬列传》"},{"code":"盾断稳和正放","name":"郭子仪","seal":"仪","dynasty":"唐","title":"唐 · 汾阳郡王","epithet":"能扛事也能容人的中兴名将","cardLine":"中兴名将","tagline":"能扛事，也能容人。","period":"至德二载 · 长安","story":"安史之乱中，郭子仪与李光弼等转战河北，后来收复长安、洛阳。他带兵宽厚，善于团结诸将，是唐朝得以中兴的关键人物。","source":"《旧唐书·郭子仪传》"},{"code":"锋谋疾刚奇敛","name":"韩信","seal":"信","dynasty":"西汉","title":"西汉 · 淮阴侯","epithet":"不拘一格的兵仙","cardLine":"背水一战","tagline":"不拘常法，背水破赵。","period":"汉三年 · 井陉","story":"井陉之战，韩信背水列阵，又派奇兵偷袭赵军营垒，一举破赵。他用兵不拘常法，被后世称为“兵仙”。","source":"《史记·淮阴侯列传》"},{"code":"锋谋疾和奇敛","name":"李勣","seal":"勣","dynasty":"唐","title":"唐 · 英国公","epithet":"因敌制胜的唐初名将","cardLine":"因势而变","tagline":"因势而变，胜而不骄。","period":"乾封元年 · 平壤","story":"乾封元年，李勣率军攻破平壤，助唐灭高句丽。他历事三朝，用兵多谋善断，战胜所得也常分给将士。","source":"《旧唐书·李勣传》"},{"code":"锋谋稳刚奇放","name":"吴起","seal":"起","dynasty":"战国","title":"战国 · 魏国名将","epithet":"敢破旧例的练兵改革家","cardLine":"变法强兵","tagline":"严训精兵，敢为新法。","period":"战国初期 · 魏国","story":"吴起在魏国训练“魏武卒”，严格选拔、赏罚分明，使魏军战斗力大增。他主张政治改革与军事训练并重，是战国前期杰出的兵家。","source":"《史记·孙子吴起列传》"},{"code":"锋谋稳和奇放","name":"马援","seal":"援","dynasty":"东汉","title":"东汉 · 伏波将军","epithet":"壮心不已的伏波将军","cardLine":"马革裹尸","tagline":"壮心不已，马革裹尸。","period":"建武年间 · 南疆","story":"建武年间，马援南征交趾、西击羌人，年过六旬仍请缨出征。他曾在光武帝面前聚米为山、推演地形，留下“马革裹尸”的誓言。","source":"《后汉书·马援传》"},{"code":"锋断疾刚正放","name":"关羽","seal":"羽","dynasty":"东汉末年","title":"东汉末年 · 汉寿亭侯","epithet":"忠勇刚直的汉寿亭侯","cardLine":"威震华夏","tagline":"一诺千金，威震华夏。","period":"建安二十四年 · 樊城","story":"建安二十四年，关羽北伐襄樊，趁汉水暴涨水淹七军，威震华夏。他重义气、善待卒伍，是后世影响最广的三国名将之一。","source":"《三国志·蜀书·关羽传》"},{"code":"锋断疾和正放","name":"常遇春","seal":"春","dynasty":"明","title":"明 · 鄂国公","epithet":"冲锋在前的常十万","cardLine":"常十万","tagline":"勇冠三军，常十万。","period":"至正二十三年 · 鄱阳湖","story":"至正二十三年，陈友谅率大军围攻洪都，常遇春随朱元璋救援，在鄱阳湖之战中奋勇争先，为击败陈友谅立下大功。他自称能率十万众纵横天下，人称“常十万”。","source":"《明史·常遇春传》"},{"code":"锋断稳刚正放","name":"左宗棠","seal":"棠","dynasty":"清","title":"清 · 恪靖侯","epithet":"寸土不让的晚清重臣","cardLine":"收复新疆","tagline":"寸土不让，缓进急战。","period":"光绪年间 · 新疆","story":"光绪年间，左宗棠力主收复新疆，提出“先北后南、缓进急战”的方略，率军收复新疆大片领土，并推动新疆建省。","source":"《清史稿·左宗棠传》"},{"code":"锋断稳和奇放","name":"冯子材","seal":"冯","dynasty":"清","title":"清 · 抗法老将","epithet":"关前不退的老将","cardLine":"老当益壮","tagline":"老当益壮，关前亮剑。","period":"光绪十一年 · 镇南关","story":"光绪十一年，年近七旬的冯子材在镇南关亲率将士冲出关隘，大败法军，随后收复谅山。这场胜利轰动一时，也让“老将出马”成为佳话。","source":"《清史稿·冯子材传》"},{"code":"盾谋疾刚正敛","name":"李牧","seal":"牧","dynasty":"战国","title":"战国 · 武安君","epithet":"先守后战的北疆名将","cardLine":"北疆良将","tagline":"先守稳，再一击制胜。","period":"战国末 · 雁门","story":"战国末年，李牧长期戍守赵国北疆，先示弱养锐，再一举大破匈奴；后又两次击退秦军，是赵国末期最倚重的名将。","source":"《史记·廉颇蔺相如列传》"},{"code":"盾谋疾和正敛","name":"曹彬","seal":"彬","dynasty":"北宋","title":"北宋 · 济阳郡王","epithet":"不妄杀一人的仁将","cardLine":"仁心为将","tagline":"仁心为将，分寸在心。","period":"开宝七年 · 金陵","story":"开宝七年，曹彬率宋军讨伐南唐，围困金陵。他称病嘱咐诸将入城后不得妄杀，最终顺利受降，保全了城中百姓。","source":"《宋史·曹彬传》"},{"code":"盾谋稳刚奇放","name":"田单","seal":"单","dynasty":"战国","title":"战国 · 安平君","epithet":"火牛破燕的复国名将","cardLine":"火牛复齐","tagline":"守一座孤城，复七十余城。","period":"战国 · 即墨","story":"燕将乐毅率军攻齐，齐国只剩莒和即墨。田单坚守即墨，用反间计换掉乐毅，又以火牛阵大破燕军，收复七十余城。","source":"《史记·田单列传》"},{"code":"盾谋稳和奇敛","name":"陆逊","seal":"逊","dynasty":"东吴","title":"东吴 · 江陵侯","epithet":"后发制人的江东儒将","cardLine":"火烧连营","tagline":"静待其时，一火成局。","period":"章武二年 · 夷陵","story":"章武二年，刘备大举伐吴。陆逊坚守不战，待蜀军疲惫，在夷陵以火攻大破蜀军，一战成名。","source":"《三国志·吴书·陆逊传》"},{"code":"盾断疾刚正放","name":"韩世忠","seal":"韩","dynasty":"南宋","title":"南宋 · 蕲王","epithet":"敢打硬仗的南宋铁骨","cardLine":"黄天荡","tagline":"铁骨铮铮，江上截金。","period":"建炎四年 · 黄天荡","story":"建炎四年，韩世忠率水师在黄天荡截击北撤的金军，相持数十日，是南宋初年著名的抗金战役。","source":"《宋史·韩世忠传》"},{"code":"盾断疾和正敛","name":"虞允文","seal":"允","dynasty":"南宋","title":"南宋 · 采石统帅","epithet":"临危受命的文官统帅","cardLine":"采石退敌","tagline":"临危受命，采石退敌。","period":"绍兴三十一年 · 采石","story":"绍兴三十一年，金军南侵，虞允文以文官身份到采石劳军，临危组织军民抵抗，在采石矶大败金军，暂时稳住了南宋防线。","source":"《宋史·虞允文传》"},{"code":"盾断稳刚奇敛","name":"韦孝宽","seal":"韦","dynasty":"北周","title":"北周 · 郧国公","epithet":"见招拆招的守城大师","cardLine":"玉壁坚守","tagline":"随机应敌，守城如铁。","period":"西魏大统十二年 · 玉壁","story":"西魏大统十二年，高欢率大军围攻玉壁，韦孝宽坚守城池，随机应对，五十余日后东魏军撤走。玉壁之战让他声名大振。","source":"《周书·韦孝宽传》"},{"code":"盾断稳和奇放","name":"王坚","seal":"坚","dynasty":"南宋","title":"南宋 · 钓鱼城守将","epithet":"坚守钓鱼城的铁壁","cardLine":"钓鱼城","tagline":"守一城，撼天下。","period":"开庆元年 · 钓鱼城","story":"开庆元年，蒙古大汗蒙哥率军围攻合州钓鱼城。王坚率军民坚守数月，蒙古军久攻不下，蒙哥最终死于军中，钓鱼城因此闻名天下。","source":"《宋史》相关记载及地方志"},{"code":"锋谋疾刚正放","name":"乐毅","seal":"毅","dynasty":"战国","title":"战国 · 昌国君","epithet":"合纵破齐的燕国统帅","cardLine":"合纵破齐","tagline":"统五国之师，下齐七十城。","period":"燕昭王时期 · 济西","story":"燕昭王时，乐毅统率燕、赵、韩、魏、楚五国联军伐齐，在济西大败齐军，随后率燕军攻下七十余城，为燕国复仇。","source":"《史记·乐毅列传》"},{"code":"锋谋疾和正放","name":"薛仁贵","seal":"贵","dynasty":"唐","title":"唐 · 平阳郡公","epithet":"白袍三箭的平阳郡公","cardLine":"三箭定天山","tagline":"三箭定天山，长歌入汉关。","period":"龙朔二年 · 天山","story":"龙朔二年，薛仁贵率军征讨铁勒，在阵前连发三箭，射杀三人，敌军震慑而降；军中传唱“将军三箭定天山，壮士长歌入汉关”。","source":"《旧唐书·薛仁贵传》"},{"code":"锋谋稳刚正放","name":"王韶","seal":"韶","dynasty":"北宋","title":"北宋 · 枢密副使","epithet":"经略熙河的北宋名将","cardLine":"熙河开边","tagline":"经略熙河，拓地千里。","period":"熙宁年间 · 熙河","story":"熙宁年间，王韶主持熙河开边，收复熙、河、洮、岷等州，招抚吐蕃各部，使北宋西北边疆拓展两千余里。","source":"《宋史·王韶传》"},{"code":"锋谋稳和正放","name":"李孝恭","seal":"孝","dynasty":"唐","title":"唐 · 河间郡王","epithet":"平定江南的河间郡王","cardLine":"平定江南","tagline":"宽厚得众，平定江南。","period":"武德年间 · 江南","story":"武德年间，李孝恭任夔州总管，与李靖等率军讨平萧铣，后来又平定辅公祏，为唐朝统一南方立下大功。他待人宽厚，喜欢结交豪杰。","source":"《旧唐书·李孝恭传》"},{"code":"锋断疾刚奇放","name":"项羽","seal":"项","dynasty":"秦末","title":"秦末 · 西楚霸王","epithet":"破釜沉舟的西楚霸王","cardLine":"破釜沉舟","tagline":"力拔山兮气盖世。","period":"秦末 · 巨鹿","story":"巨鹿之战，项羽破釜沉舟，率楚军以少胜多，击溃秦军主力，威震诸侯；此后他在楚汉相争中一度占尽上风，最终兵败垓下。","source":"《史记·项羽本纪》"},{"code":"锋断疾和奇放","name":"祖逖","seal":"逖","dynasty":"东晋","title":"东晋 · 奋威将军","epithet":"中流击楫的北伐先锋","cardLine":"中流击楫","tagline":"中流击楫，誓清中原。","period":"建兴元年 · 长江","story":"建兴元年，祖逖率部渡江北伐，船到中流，他敲着船桨立誓收复中原。他善待百姓、联合地方武装，一度收复黄河以南大片土地。","source":"《晋书·祖逖传》"},{"code":"锋断稳刚奇放","name":"邓艾","seal":"艾","dynasty":"曹魏","title":"曹魏 · 太尉","epithet":"偷渡阴平的灭蜀统帅","cardLine":"偷渡阴平","tagline":"偷渡阴平，出其不意。","period":"景元四年 · 阴平","story":"景元四年，邓艾率军偷渡阴平，翻越险道，直逼成都，迫使蜀汉后主刘禅投降，灭蜀之战由此定局。","source":"《三国志·魏书·邓艾传》"},{"code":"锋断稳和正放","name":"郑成功","seal":"成","dynasty":"明末清初","title":"明末清初 · 延平王","epithet":"跨海复台的延平王","cardLine":"收复台湾","tagline":"跨海东征，收复台湾。","period":"康熙元年 · 台湾","story":"康熙元年，郑成功率军渡海，围攻荷兰殖民者盘踞的热兰遮城，经过数月激战，迫使荷兰殖民者投降，收复台湾。","source":"《清史稿》相关记载及《从征实录》"},{"code":"盾谋疾刚奇敛","name":"吴玠","seal":"玠","dynasty":"南宋","title":"南宋 · 涪王（追封）","epithet":"据险破敌的川蜀屏障","cardLine":"和尚原大捷","tagline":"以逸待劳，守住川蜀。","period":"绍兴元年 · 和尚原","story":"绍兴元年，吴玠率军在和尚原依托险要、以逸待劳，大败金军，粉碎其入蜀企图；后来又取得仙人关大捷，守住了川陕门户。","source":"《宋史·吴玠传》"},{"code":"盾谋疾和奇敛","name":"孟珙","seal":"珙","dynasty":"南宋","title":"南宋 · 少保","epithet":"机动防御的南宋名将","cardLine":"机动防御","tagline":"驰援如风，守土如山。","period":"绍定年间 · 京湖","story":"绍定年间，孟珙参与联蒙灭金，后长期主持京湖防务，多次击退蒙古军，以机动防御支撑南宋中后期战局。","source":"《宋史·孟珙传》"},{"code":"盾谋稳刚正放","name":"周亚夫","seal":"亚","dynasty":"西汉","title":"西汉 · 条侯","epithet":"细柳营里的铁血统帅","cardLine":"细柳治军","tagline":"细柳营中，军令如山。","period":"景帝三年 · 昌邑","story":"汉景帝时，周亚夫率军平定七国之乱，坚壁不战、断敌粮道，数月而平。他治军严整，细柳营的故事流传至今。","source":"《史记·绛侯周勃世家》"},{"code":"盾谋稳和正放","name":"鲁肃","seal":"肃","dynasty":"东吴","title":"东吴 · 横江将军","epithet":"力主孙刘联盟的战略家","cardLine":"孙刘联盟","tagline":"联刘抗曹，稳住江东。","period":"建安十三年 · 江东","story":"建安十三年，曹操南下，鲁肃力主孙刘联合，并促成诸葛亮与孙权结盟，为赤壁之战创造了条件；他长期主张维护联盟，是东吴战略的定盘星。","source":"《三国志·吴书·鲁肃传》"},{"code":"盾断疾刚奇放","name":"张辽","seal":"辽","dynasty":"曹魏","title":"曹魏 · 晋阳侯","epithet":"威震逍遥津的曹魏名将","cardLine":"威震逍遥津","tagline":"八百勇士，威震逍遥津。","period":"建安二十年 · 合肥","story":"建安二十年，孙权率大军围攻合肥，张辽率八百勇士趁吴军未稳发动突袭，又坚守城池，最终迫使孙权撤军，留下“八百破十万”的传奇。","source":"《三国志·魏书·张辽传》"},{"code":"盾断疾和奇放","name":"俞大猷","seal":"猷","dynasty":"明","title":"明 · 右都督","epithet":"文武兼资的抗倭名将","cardLine":"俞龙戚虎","tagline":"剑经传世，俞龙戚虎。","period":"嘉靖年间 · 东南沿海","story":"嘉靖年间，俞大猷转战浙江、福建、广东沿海，与戚继光并肩抗倭，屡立战功；他精于水战和车营，还著有武术名篇《剑经》，与戚继光并称“俞龙戚虎”。","source":"《明史·俞大猷传》"},{"code":"盾断稳刚正放","name":"于谦","seal":"谦","dynasty":"明","title":"明 · 兵部尚书","epithet":"北京保卫战的中流砥柱","cardLine":"北京保卫战","tagline":"粉身碎骨浑不怕，要留清白在人间。","period":"正统十四年 · 北京","story":"正统十四年，土木堡之变后瓦剌大军逼近北京。于谦力排南迁之议，拥立景帝，组织军民二十余万列阵九门，最终击退瓦剌，保住京师。","source":"《明史·于谦传》"},{"code":"盾断稳和正敛","name":"羊祜","seal":"祜","dynasty":"西晋","title":"西晋 · 征南大将军","epithet":"以德服人的征南大将军","cardLine":"荆州遗策","tagline":"以德服人，十年磨一剑。","period":"西晋 · 荆州","story":"羊祜镇守荆州近十年，与吴将陆抗隔江相望，以德信相待，练兵积谷，为西晋灭吴打下基础。他临终前举荐杜预接任，后来杜预完成了灭吴大业。","source":"《晋书·羊祜传》"},{"code":"锋谋疾刚奇放","name":"陈汤","seal":"汤","dynasty":"西汉","title":"西汉 · 关内侯","epithet":"矫诏远征的破虏名将","cardLine":"虽远必诛","tagline":"明犯强汉者，虽远必诛。","period":"建昭三年 · 郅支城","story":"建昭三年，陈汤与甘延寿率军远征康居，攻破郅支城，斩杀郅支单于，留下“明犯强汉者，虽远必诛”的豪言。","source":"《汉书·陈汤传》"},{"code":"锋谋疾和奇放","name":"班超","seal":"超","dynasty":"东汉","title":"东汉 · 定远侯","epithet":"三十六骑定西域的定远侯","cardLine":"定远西域","tagline":"不入虎穴，焉得虎子。","period":"永平十六年 · 西域","story":"永平十六年，班超率三十六人出使西域，夜袭匈奴使团，留下“不入虎穴，焉得虎子”的名句。此后经营西域三十余年，使五十余国归附汉朝。","source":"《后汉书·班超传》"},{"code":"锋谋稳刚奇敛","name":"陈庆之","seal":"庆","dynasty":"南朝梁","title":"南朝梁 · 白袍将军","epithet":"七千白袍入洛阳的儒将","cardLine":"白袍入洛","tagline":"千兵万马避白袍。","period":"大通二年 · 洛阳","story":"大通二年，陈庆之率七千白袍军护送北魏宗室元颢北还，先后攻下三十二城，历经四十七战，一度攻入洛阳，留下“千兵万马避白袍”的传奇。","source":"《梁书·陈庆之传》"},{"code":"锋谋稳和奇敛","name":"李愬","seal":"愬","dynasty":"唐","title":"唐 · 凉国公","epithet":"雪夜奇袭的淮西克星","cardLine":"雪夜袭蔡州","tagline":"风雪袭蔡州，一战定淮西。","period":"元和十二年 · 蔡州","story":"元和十二年，李愬在风雪之夜率军奇袭蔡州，生擒淮西节度使吴元济，结束了长达数年的淮西割据。他善待降将降卒，善于麻痹对手、等待战机。","source":"《旧唐书·李愬传》"},{"code":"锋断疾刚正敛","name":"赵云","seal":"云","dynasty":"蜀汉","title":"蜀汉 · 永昌亭侯","epithet":"一身是胆的常胜护卫","cardLine":"一身是胆","tagline":"一身是胆，沉稳如山。","period":"建安十三年 · 长坂","story":"建安十三年，曹操南征，刘备在当阳长坂大败。赵云怀抱幼主刘禅，保护甘夫人突围脱险；后来在汉水之战中以空营退敌，被刘备赞为“一身是胆”。","source":"《三国志·蜀书·赵云传》及裴松之注"},{"code":"锋断疾和正敛","name":"高长恭","seal":"高","dynasty":"北齐","title":"北齐 · 兰陵王","epithet":"貌柔心壮的兰陵王","cardLine":"邙山破围","tagline":"五百骑破围，一曲入阵来。","period":"河清三年 · 邙山","story":"河清三年，北周大军围攻洛阳，高长恭率五百骑兵冲入重围，与城内守军会合，取得邙山大捷。他治军宽厚，与将士同甘共苦，后世还把这段故事演绎成《兰陵王入阵曲》。","source":"《北齐书·兰陵武王孝瓘传》"},{"code":"锋断稳刚正敛","name":"杜预","seal":"预","dynasty":"西晋","title":"西晋 · 当阳县侯","epithet":"博学多谋的灭吴统帅","cardLine":"杜武库","tagline":"博学多谋，力主平吴。","period":"咸宁五年 · 江陵","story":"咸宁五年，杜预率军南下伐吴，攻克江陵，招降荆州诸郡；他又力主顺流东进，支持王濬水军直取建业，为西晋统一天下立下大功。他博学多谋，被时人称为“杜武库”。","source":"《晋书·杜预传》"},{"code":"锋断稳和奇敛","name":"韦睿","seal":"睿","dynasty":"南朝梁","title":"南朝梁 · 护军将军","epithet":"坐板舆督战的韦虎","cardLine":"钟离大捷","tagline":"板舆督战，胆略过人。","period":"天监五年 · 钟离","story":"天监五年，韦睿率军攻合肥，堰淝水灌城，大破魏军；次年钟离之战，他沉着指挥，与曹景宗等大破北魏大军。韦睿体弱不能骑马，常坐板舆督战，却以胆略闻名，人称“韦虎”。","source":"《梁书·韦睿传》"},{"code":"盾谋疾刚正放","name":"宗泽","seal":"泽","dynasty":"南宋","title":"南宋 · 东京留守","epithet":"三呼渡河的东京留守","cardLine":"三呼渡河","tagline":"三呼渡河，丹心不灭。","period":"建炎元年 · 东京","story":"建炎元年，宗泽任东京留守，整修城防、联络两河义军，多次击退金军，使开封重新成为抗金中心。他前后二十余次上书请高宗还都，临终仍三呼“渡河”。","source":"《宋史·宗泽传》"},{"code":"盾谋疾和正放","name":"刘锜","seal":"锜","dynasty":"南宋","title":"南宋 · 太尉","epithet":"以少胜多的顺昌名将","cardLine":"顺昌大捷","tagline":"顺昌一战，以少胜多。","period":"绍兴十年 · 顺昌","story":"绍兴十年，金军南侵，刘锜率八字军坚守顺昌，以逸待劳、频频出击，大破金军精锐，取得顺昌大捷，扭转了当时的战局。","source":"《宋史·刘锜传》"},{"code":"盾谋稳刚奇敛","name":"司马懿","seal":"懿","dynasty":"曹魏","title":"曹魏 · 太傅","epithet":"能忍善谋的曹魏柱石","cardLine":"坚守待变","tagline":"沉住气，才能等到转机。","period":"青龙二年 · 五丈原","story":"青龙二年，诸葛亮最后一次北伐，司马懿率魏军坚守不战，与蜀军相持百余日，最终蜀军粮尽退兵。他后来平定辽东公孙渊，是曹魏后期最重要的军事统帅。","source":"《晋书·宣帝纪》"},{"code":"盾谋稳和奇放","name":"种世衡","seal":"衡","dynasty":"北宋","title":"北宋 · 青涧城守将","epithet":"筑城安边的西北名将","cardLine":"青涧安边","tagline":"筑城安边，以信服羌。","period":"康定年间 · 青涧城","story":"康定年间，种世衡在延州修筑青涧城，招抚羌人、训练边军，又用反间计除掉西夏大将野利旺荣、野利遇乞，为北宋西北边防做出重要贡献。","source":"《宋史·种世衡传》"},{"code":"盾断疾刚正敛","name":"曹玮","seal":"玮","dynasty":"北宋","title":"北宋 · 武威郡公","epithet":"沉勇善谋的守边名将","cardLine":"三都谷大捷","tagline":"沉勇善谋，守边有方。","period":"大中祥符九年 · 三都谷","story":"曹玮是曹彬之子，镇守西北边境近四十年，以严明军纪和灵活用兵著称。三都谷之战，他率军大破吐蕃，稳定了北宋西北边防。","source":"《宋史·曹玮传》"},{"code":"盾断疾和正放","name":"陶侃","seal":"侃","dynasty":"东晋","title":"东晋 · 长沙郡公","epithet":"勤勉自励的东晋柱石","cardLine":"运甓励志","tagline":"运甓励志，勤能补拙。","period":"东晋 · 荆州","story":"陶侃出身寒门，少有壮志，后来多次平定叛乱，官至太尉，封长沙郡公。他治理荆州多年，勤于政事、珍惜物力，民间留下“陶侃运甓”的典故。","source":"《晋书·陶侃传》"},{"code":"盾断稳刚奇放","name":"檀道济","seal":"檀","dynasty":"南朝宋","title":"南朝宋 · 司空","epithet":"唱筹量沙的刘宋长城","cardLine":"唱筹量沙","tagline":"唱筹量沙，智退魏军。","period":"元嘉八年 · 历城","story":"元嘉八年，檀道济率军北伐，粮尽退兵。他夜间命士兵唱筹量沙，把仅剩的粮食覆盖在沙堆上，让魏军误以为宋军粮足，不敢追击，全军得以安全撤回。","source":"《宋书·檀道济传》"},{"code":"盾断稳和奇敛","name":"郭登","seal":"登","dynasty":"明","title":"明 · 大同总兵","epithet":"临危守城的铁壁总兵","cardLine":"大同固守","tagline":"城在人在，寸步不让。","period":"正统十四年 · 大同","story":"正统十四年，土木堡之变后，瓦剌军挟明英宗逼近大同。郭登严令守军固守城池，又设计袭击瓦剌军营，使敌军不敢久留，保全了大同。","source":"《明史·郭登传》"}]};/* 青锋将谱 · 视觉与导览层
+</script><script data-jiangxing-theme>window.__QF_DATA__={"site":{"title":"青锋将谱","subtitle":"若在史书里，\n你会是哪位武将？","description":"不用懂兵法，也不用背历史。凭第一感觉回答 30 道小问题，从六个性格坐标里，找到最像你的中国武将。","disclaimer":"本测试为趣味性格倾向探索，不是专业心理测评，也不是对历史人物的完整评价。把它当作一面轻松的镜子就好。","resultIntro":"你的将星坐标","startLabel":"测测我的将星","themeColor":"#2b7564"},"axes":[{"id":"ambition","name":"志向","tiePoleId":"guard","poles":[{"id":"edge","code":"锋","name":"开拓者","description":"你更愿意主动推开新的大门，把目光放在更远的地方。新挑战会让你兴奋，你也更享受从无到有、把版图做大的过程。","watch":"太想向外开拓时，可能低估现有根基和身边人的承受力。","tip":"出发前，先确认身后有人替你守好归途。","reality":"在团队里，你常常是那个先提议去试试新方向的人。","motto":"先把脚步迈出去，路会在脚下长出来。"},{"id":"guard","code":"盾","name":"守护者","description":"你更愿意守住已经珍视的人、事与根基。让局面稳定、让身边人安心，会给你更持久的力量。","watch":"太想守住安稳时，可能把本来可以尝试的新机会挡在门外。","tip":"在安全范围里，给自己留一次小规模试错的机会。","reality":"在团队里，你常常是先确认风险、把大家护在安全区里的人。","motto":"把身后的人护稳，我才能安心向前。"}]},{"id":"strategy","name":"将略","tiePoleId":"plan","poles":[{"id":"plan","code":"谋","name":"筹谋派","description":"面对复杂局面，你习惯先收集信息、推演几步，再决定怎么出手。想清楚规则与退路，会让你更有底气。","watch":"凡事都想准备周全，容易在反复推演中错过行动的窗口。","tip":"给思考设一个截止点，到了就带着六七成把握先走一步。","reality":"遇到选择时，你通常是那个先把前因后果理清、再给出方案的人。","motto":"多想一步，不是犹豫，是想让大家走得更稳。"},{"id":"snap","code":"断","name":"果决派","description":"你更相信当机立断的力量。信息不必等到十成，抓住最关键的一点，就敢先迈步，再在行动中修正。","watch":"太快下结论时，可能忽略那些需要时间才会浮现的信息。","tip":"拍板前多问一句“还有什么可能”，让判断更有余地。","reality":"局面一卡住，你往往是那个先拍板、带着大家动起来的人。","motto":"想清楚方向就够了，剩下的，边走边解决。"}]},{"id":"tempo","name":"兵势","tiePoleId":"steady","poles":[{"id":"rapid","code":"疾","name":"迅疾派","description":"你喜欢利落的节奏。目标一旦清楚，就希望尽快看到进展；抓住窗口、迅速推进，会让你格外有精神。","watch":"太追求速度时，容易把耐心和收尾的细节留在身后。","tip":"冲刺之后，记得留一点时间复盘和收尾。","reality":"一旦方向确定，你常常是催着进度往前走的人。","motto":"既然看见了窗口，就别把时间浪费在等待上。"},{"id":"steady","code":"稳","name":"持重派","description":"你更看重持续的积累与扎实的根基。宁可多花一点时间准备，也不愿把结果交给仓促和侥幸。","watch":"太重视稳妥时，可能把节奏拖得过长，让机会悄悄溜走。","tip":"准备到足够好时就出发，不必等到毫无风险。","reality":"在大家急着要结果时，你常常是提醒先把基础打牢的人。","motto":"慢一点没关系，重要的是每一步都算数。"}]},{"id":"leadership","name":"治军","tiePoleId":"bond","poles":[{"id":"rule","code":"刚","name":"法度派","description":"你重视标准、边界和公平。该说清楚的原则不绕弯，该守住的底线不轻易让步；严明会给你安全感。","watch":"标准太硬时，别人可能只听见你的要求，却感受不到你的在意。","tip":"讲原则的同时，也把关心和判断依据说给对方听。","reality":"需要讲清楚规则和分工时，你常常是那个站出来把标准说明白的人。","motto":"把规矩立在前面，是对所有人最公平的保护。"},{"id":"bond","code":"和","name":"同心派","description":"你更容易留意到人的情绪与处境，也愿意用倾听和体谅凝聚大家。你相信，被理解的人才会真正愿意同行。","watch":"太顾及别人的感受时，可能把该说的“不”咽回肚子里。","tip":"表达边界不等于伤害关系，温和而坚定地拒绝一次试试。","reality":"身边人状态不对时，你通常是最先察觉、也愿意停下来听的人。","motto":"人心不是管出来的，是一起扛过事之后长出来的。"}]},{"id":"art","name":"兵道","tiePoleId":"orthodox","poles":[{"id":"unorthodox","code":"奇","name":"出奇派","description":"遇到难题时，你更愿意换个角度，走一条没人试过的路。你不排斥灵光一现，也擅长用巧劲和变通打开僵局。","watch":"太迷恋巧劲时，可能忽略那些看上去笨、却最有效的基本功。","tip":"奇招之前先把基本功练扎实，巧思才落得下来。","reality":"遇到卡住的问题，你常常是那个提出另一种解法的人。","motto":"别人都走大路时，我也愿意去小路看看风景。"},{"id":"orthodox","code":"正","name":"守正派","description":"你更相信扎实的基本功、清楚的章法和经得起检验的正道。比起押宝奇招，你愿意把该做的事做到位，用实力说话。","watch":"太相信标准答案时，可能错过那些不按常理出现的新解法。","tip":"守正之余，给一个“不合常规”的想法五分钟的试用期。","reality":"面对新鲜但没把握的方案，你常常是那个提醒回到基本功的人。","motto":"把基本功练到极致，就是最可靠的底气。"}]},{"id":"temperament","name":"性情","tiePoleId":"reserved","poles":[{"id":"outgoing","code":"放","name":"外放派","description":"你的情绪和态度比较容易让人看见：欣赏就直说，不满也藏不住。你靠真性情和感染力带动人，也常常是人群里最有存在感的那一个。","watch":"情绪来得太快时，可能在无意间把压力传给了最亲近的人。","tip":"开口之前先数三秒，让真实和分寸一起到场。","reality":"在不太熟的场合，你往往是先开口、把气氛带起来的人。","motto":"有话就说，有光就发，别让真性情憋在角落里。"},{"id":"reserved","code":"敛","name":"内敛派","description":"你不太习惯把情绪挂在脸上，更愿意先观察、再开口。你沉稳、克制，很多想法会放在心里慢慢成形；别人要多相处一阵，才会发现你的坚定。","watch":"太习惯把感受收起来时，别人会以为你不需要支持。","tip":"挑一个信任的人，把心里的想法说出一小部分。","reality":"在人多的时候，你往往是先观察、等想清楚再开口的人。","motto":"我不急着让所有人看见，时间会替我说明一切。"}]}],"generals":[{"code":"锋谋疾刚正敛","name":"李靖","seal":"靖","dynasty":"唐","title":"唐 · 卫国公","epithet":"风驰电掣的战略家","cardLine":"风驰电掣","tagline":"谋定千里，疾如风雪。","period":"贞观四年 · 定襄","story":"贞观四年，李靖率三千劲骑夜袭定襄，又趁势击破东突厥。他用兵讲究审势与速度，被后世列为大唐名将。","source":"《旧唐书·李靖传》《新唐书·李靖传》"},{"code":"锋谋疾和正敛","name":"卫青","seal":"青","dynasty":"西汉","title":"西汉 · 大司马大将军","epithet":"温和坚定的大将军","cardLine":"温和的大将军","tagline":"温和有度，决胜千里。","period":"元狩四年 · 漠北","story":"卫青七次出击匈奴，漠北之战与霍去病分道进击，重创匈奴主力。他位极人臣而仁善退让，从不以功劳压人。","source":"《史记·卫将军骠骑列传》"},{"code":"锋谋稳刚正敛","name":"王翦","seal":"翦","dynasty":"战国","title":"战国 · 秦国名将","epithet":"不疾不徐的灭国统帅","cardLine":"不疾不徐","tagline":"不疾不徐，一击定局。","period":"战国末 · 伐楚","story":"秦王政伐楚，王翦坚持要六十万大军。抵达前线后，他坚壁不战，让士卒充分休整，待楚军松懈，才一举出击。","source":"《史记·白起王翦列传》"},{"code":"锋谋稳和正敛","name":"徐达","seal":"达","dynasty":"明","title":"明 · 魏国公","epithet":"稳中取胜的开国元勋","cardLine":"稳中取胜","tagline":"稳扎稳打，功高不伐。","period":"洪武元年 · 大都","story":"洪武元年，徐达率明军北伐，攻克元大都，终结元朝在中原的统治。他持重有谋、功高不伐，是明初开国元勋。","source":"《明史·徐达传》"},{"code":"锋断疾刚奇敛","name":"霍去病","seal":"霍","dynasty":"西汉","title":"西汉 · 骠骑将军","epithet":"一往无前的少年骠骑","cardLine":"少年骠骑","tagline":"少年锐气，直取长空。","period":"元狩四年 · 漠北","story":"元狩四年，霍去病率军深入漠北两千余里，封狼居胥山而还。他善用轻骑奔袭，是西汉最耀眼的少年统帅之一。","source":"《史记·卫将军骠骑列传》"},{"code":"锋断疾和奇敛","name":"狄青","seal":"狄","dynasty":"北宋","title":"北宋 · 枢密使","epithet":"夜渡昆仑的铜面将军","cardLine":"夜渡昆仑","tagline":"铜面之下，一往无前。","period":"皇祐五年 · 昆仑关","story":"皇祐五年，狄青征侬智高。他先示弱休整，随后一夜之间越过昆仑关，出敌不意，取得大捷。","source":"《宋史·狄青传》"},{"code":"锋断稳刚奇敛","name":"秦良玉","seal":"玉","dynasty":"明","title":"明 · 总兵官","epithet":"寸心许国的白杆统帅","cardLine":"白杆统帅","tagline":"白杆成阵，寸心许国。","period":"崇祯三年 · 入卫京师","story":"明末，秦良玉率白杆兵转战南北，曾自出家财济饷、入卫京师。《明史》为她单独立传，是其中少见的女性统帅。","source":"《明史·秦良玉传》"},{"code":"锋断稳和正敛","name":"岳飞","seal":"岳","dynasty":"南宋","title":"南宋 · 岳武穆","epithet":"铁纪仁心的岳家军魂","cardLine":"铁纪仁心","tagline":"铁纪护民，丹心向北。","period":"绍兴十年 · 郾城","story":"绍兴十年，岳飞挥师北伐，在郾城、颍昌击败金军主力。岳家军军纪严明，留下“冻死不拆屋，饿死不掳掠”的美名。","source":"《宋史·岳飞传》"},{"code":"盾谋疾刚奇放","name":"戚继光","seal":"戚","dynasty":"明","title":"明 · 抗倭名将","epithet":"守护海疆的练兵大师","cardLine":"守护海疆","tagline":"练兵如绣花，守海如磐石。","period":"嘉靖四十年 · 台州","story":"嘉靖年间，戚继光在浙江、福建抗倭，台州一月九战九胜。他严明军纪、改良兵器与阵法，组建了骁勇的戚家军，并写下“封侯非我意，但愿海波平”。","source":"《明史·戚继光传》"},{"code":"盾谋疾和奇放","name":"周瑜","seal":"瑜","dynasty":"东汉","title":"东汉末年 · 东吴名将","epithet":"借势成局的赤壁统帅","cardLine":"赤壁东风","tagline":"借一夜东风，守一方山河。","period":"建安十三年 · 赤壁","story":"建安十三年，曹操南下。周瑜力主抗曹，与刘备联军在赤壁以火攻大破曹军，奠定了三分天下的基础。","source":"《三国志·吴书·周瑜传》"},{"code":"盾谋稳刚正敛","name":"孙武","seal":"武","dynasty":"春秋","title":"春秋 · 兵圣","epithet":"先胜后战的兵学之祖","cardLine":"兵学之祖","tagline":"先立于不败，再决胜千里。","period":"春秋末期 · 吴国","story":"孙武由齐入吴，以《孙子兵法》见吴王阖闾。他提出“先为不可胜，以待敌之可胜”，把谨慎与计算写进了兵学经典。","source":"《史记·孙子吴起列传》"},{"code":"盾谋稳和正敛","name":"诸葛亮","seal":"亮","dynasty":"蜀汉","title":"蜀汉 · 武乡侯","epithet":"谋深虑远的蜀汉丞相","cardLine":"谋深虑远","tagline":"把每一步，走成底气。","period":"建安十二年 · 隆中","story":"刘备三顾茅庐后，诸葛亮以《隆中对》规划三分之计。此后他治理蜀汉、安抚百姓，又多次北伐，留下“鞠躬尽瘁”的身影。","source":"《三国志·蜀书·诸葛亮传》"},{"code":"盾断疾刚奇敛","name":"李光弼","seal":"弼","dynasty":"唐","title":"唐 · 临淮郡王","epithet":"危城不乱的反击名将","cardLine":"危城反击","tagline":"城在人在，令出如山。","period":"至德年间 · 太原","story":"安史之乱中，史思明等率大军围攻太原。李光弼以少守多，坚守五十余日，又伺机出击，最终大破叛军。","source":"《旧唐书·李光弼传》"},{"code":"盾断疾和奇敛","name":"谢玄","seal":"玄","dynasty":"东晋","title":"东晋 · 康乐县公","epithet":"后发制人的北府统帅","cardLine":"北府奇胜","tagline":"稳住阵脚，再一击而中。","period":"太元八年 · 淝水","story":"太元八年，前秦大军南下。谢玄率以北府兵为主力的东晋军，在淝水之战中抓住战机、果断反击，以少胜多。","source":"《晋书·谢玄传》"},{"code":"盾断稳刚正敛","name":"蒙恬","seal":"恬","dynasty":"秦","title":"秦 · 北疆统帅","epithet":"把边界守成长城的北疆统帅","cardLine":"守边筑城","tagline":"把边界，守成长城。","period":"始皇三十二年 · 河套","story":"秦统一后，蒙恬率三十万大军北逐匈奴，收复河套，并主持修筑长城。他驻守北疆多年，以坚忍与纪律守护边境。","source":"《史记·蒙恬列传》"},{"code":"盾断稳和正放","name":"郭子仪","seal":"仪","dynasty":"唐","title":"唐 · 汾阳郡王","epithet":"能扛事也能容人的中兴名将","cardLine":"中兴名将","tagline":"能扛事，也能容人。","period":"至德二载 · 长安","story":"安史之乱中，郭子仪与李光弼等转战河北，后来收复长安、洛阳。他带兵宽厚，善于团结诸将，是唐朝得以中兴的关键人物。","source":"《旧唐书·郭子仪传》"},{"code":"锋谋疾刚奇敛","name":"韩信","seal":"信","dynasty":"西汉","title":"西汉 · 淮阴侯","epithet":"不拘一格的兵仙","cardLine":"背水一战","tagline":"不拘常法，背水破赵。","period":"汉三年 · 井陉","story":"井陉之战，韩信背水列阵，又派奇兵偷袭赵军营垒，一举破赵。他用兵不拘常法，被后世称为“兵仙”。","source":"《史记·淮阴侯列传》"},{"code":"锋谋疾和奇敛","name":"李勣","seal":"勣","dynasty":"唐","title":"唐 · 英国公","epithet":"因敌制胜的唐初名将","cardLine":"因势而变","tagline":"因势而变，胜而不骄。","period":"乾封元年 · 平壤","story":"乾封元年，李勣率军攻破平壤，助唐灭高句丽。他历事三朝，用兵多谋善断，战胜所得也常分给将士。","source":"《旧唐书·李勣传》"},{"code":"锋谋稳刚奇放","name":"吴起","seal":"起","dynasty":"战国","title":"战国 · 魏国名将","epithet":"敢破旧例的练兵改革家","cardLine":"变法强兵","tagline":"严训精兵，敢为新法。","period":"战国初期 · 魏国","story":"吴起在魏国训练“魏武卒”，严格选拔、赏罚分明，使魏军战斗力大增。他主张政治改革与军事训练并重，是战国前期杰出的兵家。","source":"《史记·孙子吴起列传》"},{"code":"锋谋稳和奇放","name":"马援","seal":"援","dynasty":"东汉","title":"东汉 · 伏波将军","epithet":"壮心不已的伏波将军","cardLine":"马革裹尸","tagline":"壮心不已，马革裹尸。","period":"建武年间 · 南疆","story":"建武年间，马援南征交趾、西击羌人，年过六旬仍请缨出征。他曾在光武帝面前聚米为山、推演地形，留下“马革裹尸”的誓言。","source":"《后汉书·马援传》"},{"code":"锋断疾刚正放","name":"关羽","seal":"羽","dynasty":"东汉末年","title":"东汉末年 · 汉寿亭侯","epithet":"忠勇刚直的汉寿亭侯","cardLine":"威震华夏","tagline":"一诺千金，威震华夏。","period":"建安二十四年 · 樊城","story":"建安二十四年，关羽北伐襄樊，趁汉水暴涨水淹七军，威震华夏。他重义气、善待卒伍，是后世影响最广的三国名将之一。","source":"《三国志·蜀书·关羽传》"},{"code":"锋断疾和正放","name":"常遇春","seal":"春","dynasty":"明","title":"明 · 鄂国公","epithet":"冲锋在前的常十万","cardLine":"常十万","tagline":"勇冠三军，常十万。","period":"至正二十三年 · 鄱阳湖","story":"至正二十三年，陈友谅率大军围攻洪都，常遇春随朱元璋救援，在鄱阳湖之战中奋勇争先，为击败陈友谅立下大功。他自称能率十万众纵横天下，人称“常十万”。","source":"《明史·常遇春传》"},{"code":"锋断稳刚正放","name":"左宗棠","seal":"棠","dynasty":"清","title":"清 · 恪靖侯","epithet":"寸土不让的晚清重臣","cardLine":"收复新疆","tagline":"寸土不让，缓进急战。","period":"光绪年间 · 新疆","story":"光绪年间，左宗棠力主收复新疆，提出“先北后南、缓进急战”的方略，率军收复新疆大片领土，并推动新疆建省。","source":"《清史稿·左宗棠传》"},{"code":"锋断稳和奇放","name":"冯子材","seal":"冯","dynasty":"清","title":"清 · 抗法老将","epithet":"关前不退的老将","cardLine":"老当益壮","tagline":"老当益壮，关前亮剑。","period":"光绪十一年 · 镇南关","story":"光绪十一年，年近七旬的冯子材在镇南关亲率将士冲出关隘，大败法军，随后收复谅山。这场胜利轰动一时，也让“老将出马”成为佳话。","source":"《清史稿·冯子材传》"},{"code":"盾谋疾刚正敛","name":"李牧","seal":"牧","dynasty":"战国","title":"战国 · 武安君","epithet":"先守后战的北疆名将","cardLine":"北疆良将","tagline":"先守稳，再一击制胜。","period":"战国末 · 雁门","story":"战国末年，李牧长期戍守赵国北疆，先示弱养锐，再一举大破匈奴；后又两次击退秦军，是赵国末期最倚重的名将。","source":"《史记·廉颇蔺相如列传》"},{"code":"盾谋疾和正敛","name":"曹彬","seal":"彬","dynasty":"北宋","title":"北宋 · 济阳郡王","epithet":"不妄杀一人的仁将","cardLine":"仁心为将","tagline":"仁心为将，分寸在心。","period":"开宝七年 · 金陵","story":"开宝七年，曹彬率宋军讨伐南唐，围困金陵。他称病嘱咐诸将入城后不得妄杀，最终顺利受降，保全了城中百姓。","source":"《宋史·曹彬传》"},{"code":"盾谋稳刚奇放","name":"田单","seal":"单","dynasty":"战国","title":"战国 · 安平君","epithet":"火牛破燕的复国名将","cardLine":"火牛复齐","tagline":"守一座孤城，复七十余城。","period":"战国 · 即墨","story":"燕将乐毅率军攻齐，齐国只剩莒和即墨。田单坚守即墨，用反间计换掉乐毅，又以火牛阵大破燕军，收复七十余城。","source":"《史记·田单列传》"},{"code":"盾谋稳和奇敛","name":"陆逊","seal":"逊","dynasty":"东吴","title":"东吴 · 江陵侯","epithet":"后发制人的江东儒将","cardLine":"火烧连营","tagline":"静待其时，一火成局。","period":"章武二年 · 夷陵","story":"章武二年，刘备大举伐吴。陆逊坚守不战，待蜀军疲惫，在夷陵以火攻大破蜀军，一战成名。","source":"《三国志·吴书·陆逊传》"},{"code":"盾断疾刚正放","name":"韩世忠","seal":"韩","dynasty":"南宋","title":"南宋 · 蕲王","epithet":"敢打硬仗的南宋铁骨","cardLine":"黄天荡","tagline":"铁骨铮铮，江上截金。","period":"建炎四年 · 黄天荡","story":"建炎四年，韩世忠率水师在黄天荡截击北撤的金军，相持数十日，是南宋初年著名的抗金战役。","source":"《宋史·韩世忠传》"},{"code":"盾断疾和正敛","name":"虞允文","seal":"允","dynasty":"南宋","title":"南宋 · 采石统帅","epithet":"临危受命的文官统帅","cardLine":"采石退敌","tagline":"临危受命，采石退敌。","period":"绍兴三十一年 · 采石","story":"绍兴三十一年，金军南侵，虞允文以文官身份到采石劳军，临危组织军民抵抗，在采石矶大败金军，暂时稳住了南宋防线。","source":"《宋史·虞允文传》"},{"code":"盾断稳刚奇敛","name":"韦孝宽","seal":"韦","dynasty":"北周","title":"北周 · 郧国公","epithet":"见招拆招的守城大师","cardLine":"玉壁坚守","tagline":"随机应敌，守城如铁。","period":"西魏大统十二年 · 玉壁","story":"西魏大统十二年，高欢率大军围攻玉壁，韦孝宽坚守城池，随机应对，五十余日后东魏军撤走。玉壁之战让他声名大振。","source":"《周书·韦孝宽传》"},{"code":"盾断稳和奇放","name":"王坚","seal":"坚","dynasty":"南宋","title":"南宋 · 钓鱼城守将","epithet":"坚守钓鱼城的铁壁","cardLine":"钓鱼城","tagline":"守一城，撼天下。","period":"开庆元年 · 钓鱼城","story":"开庆元年，蒙古大汗蒙哥率军围攻合州钓鱼城。王坚率军民坚守数月，蒙古军久攻不下，蒙哥最终死于军中，钓鱼城因此闻名天下。","source":"《宋史》相关记载及地方志"},{"code":"锋谋疾刚正放","name":"乐毅","seal":"毅","dynasty":"战国","title":"战国 · 昌国君","epithet":"合纵破齐的燕国统帅","cardLine":"合纵破齐","tagline":"统五国之师，下齐七十城。","period":"燕昭王时期 · 济西","story":"燕昭王时，乐毅统率燕、赵、韩、魏、楚五国联军伐齐，在济西大败齐军，随后率燕军攻下七十余城，为燕国复仇。","source":"《史记·乐毅列传》"},{"code":"锋谋疾和正放","name":"薛仁贵","seal":"贵","dynasty":"唐","title":"唐 · 平阳郡公","epithet":"白袍三箭的平阳郡公","cardLine":"三箭定天山","tagline":"三箭定天山，长歌入汉关。","period":"龙朔二年 · 天山","story":"龙朔二年，薛仁贵率军征讨铁勒，在阵前连发三箭，射杀三人，敌军震慑而降；军中传唱“将军三箭定天山，壮士长歌入汉关”。","source":"《旧唐书·薛仁贵传》"},{"code":"锋谋稳刚正放","name":"王韶","seal":"韶","dynasty":"北宋","title":"北宋 · 枢密副使","epithet":"经略熙河的北宋名将","cardLine":"熙河开边","tagline":"经略熙河，拓地千里。","period":"熙宁年间 · 熙河","story":"熙宁年间，王韶主持熙河开边，收复熙、河、洮、岷等州，招抚吐蕃各部，使北宋西北边疆拓展两千余里。","source":"《宋史·王韶传》"},{"code":"锋谋稳和正放","name":"李孝恭","seal":"孝","dynasty":"唐","title":"唐 · 河间郡王","epithet":"平定江南的河间郡王","cardLine":"平定江南","tagline":"宽厚得众，平定江南。","period":"武德年间 · 江南","story":"武德年间，李孝恭任夔州总管，与李靖等率军讨平萧铣，后来又平定辅公祏，为唐朝统一南方立下大功。他待人宽厚，喜欢结交豪杰。","source":"《旧唐书·李孝恭传》"},{"code":"锋断疾刚奇放","name":"项羽","seal":"项","dynasty":"秦末","title":"秦末 · 西楚霸王","epithet":"破釜沉舟的西楚霸王","cardLine":"破釜沉舟","tagline":"力拔山兮气盖世。","period":"秦末 · 巨鹿","story":"巨鹿之战，项羽破釜沉舟，率楚军以少胜多，击溃秦军主力，威震诸侯；此后他在楚汉相争中一度占尽上风，最终兵败垓下。","source":"《史记·项羽本纪》"},{"code":"锋断疾和奇放","name":"祖逖","seal":"逖","dynasty":"东晋","title":"东晋 · 奋威将军","epithet":"中流击楫的北伐先锋","cardLine":"中流击楫","tagline":"中流击楫，誓清中原。","period":"建兴元年 · 长江","story":"建兴元年，祖逖率部渡江北伐，船到中流，他敲着船桨立誓收复中原。他善待百姓、联合地方武装，一度收复黄河以南大片土地。","source":"《晋书·祖逖传》"},{"code":"锋断稳刚奇放","name":"邓艾","seal":"艾","dynasty":"曹魏","title":"曹魏 · 太尉","epithet":"偷渡阴平的灭蜀统帅","cardLine":"偷渡阴平","tagline":"偷渡阴平，出其不意。","period":"景元四年 · 阴平","story":"景元四年，邓艾率军偷渡阴平，翻越险道，直逼成都，迫使蜀汉后主刘禅投降，灭蜀之战由此定局。","source":"《三国志·魏书·邓艾传》"},{"code":"锋断稳和正放","name":"郑成功","seal":"成","dynasty":"明末清初","title":"明末清初 · 延平王","epithet":"跨海复台的延平王","cardLine":"收复台湾","tagline":"跨海东征，收复台湾。","period":"康熙元年 · 台湾","story":"康熙元年，郑成功率军渡海，围攻荷兰殖民者盘踞的热兰遮城，经过数月激战，迫使荷兰殖民者投降，收复台湾。","source":"《清史稿》相关记载及《从征实录》"},{"code":"盾谋疾刚奇敛","name":"吴玠","seal":"玠","dynasty":"南宋","title":"南宋 · 涪王（追封）","epithet":"据险破敌的川蜀屏障","cardLine":"和尚原大捷","tagline":"以逸待劳，守住川蜀。","period":"绍兴元年 · 和尚原","story":"绍兴元年，吴玠率军在和尚原依托险要、以逸待劳，大败金军，粉碎其入蜀企图；后来又取得仙人关大捷，守住了川陕门户。","source":"《宋史·吴玠传》"},{"code":"盾谋疾和奇敛","name":"孟珙","seal":"珙","dynasty":"南宋","title":"南宋 · 少保","epithet":"机动防御的南宋名将","cardLine":"机动防御","tagline":"驰援如风，守土如山。","period":"绍定年间 · 京湖","story":"绍定年间，孟珙参与联蒙灭金，后长期主持京湖防务，多次击退蒙古军，以机动防御支撑南宋中后期战局。","source":"《宋史·孟珙传》"},{"code":"盾谋稳刚正放","name":"周亚夫","seal":"亚","dynasty":"西汉","title":"西汉 · 条侯","epithet":"细柳营里的铁血统帅","cardLine":"细柳治军","tagline":"细柳营中，军令如山。","period":"景帝三年 · 昌邑","story":"汉景帝时，周亚夫率军平定七国之乱，坚壁不战、断敌粮道，数月而平。他治军严整，细柳营的故事流传至今。","source":"《史记·绛侯周勃世家》"},{"code":"盾谋稳和正放","name":"鲁肃","seal":"肃","dynasty":"东吴","title":"东吴 · 横江将军","epithet":"力主孙刘联盟的战略家","cardLine":"孙刘联盟","tagline":"联刘抗曹，稳住江东。","period":"建安十三年 · 江东","story":"建安十三年，曹操南下，鲁肃力主孙刘联合，并促成诸葛亮与孙权结盟，为赤壁之战创造了条件；他长期主张维护联盟，是东吴战略的定盘星。","source":"《三国志·吴书·鲁肃传》"},{"code":"盾断疾刚奇放","name":"张辽","seal":"辽","dynasty":"曹魏","title":"曹魏 · 晋阳侯","epithet":"威震逍遥津的曹魏名将","cardLine":"威震逍遥津","tagline":"八百勇士，威震逍遥津。","period":"建安二十年 · 合肥","story":"建安二十年，孙权率大军围攻合肥，张辽率八百勇士趁吴军未稳发动突袭，又坚守城池，最终迫使孙权撤军，留下“八百破十万”的传奇。","source":"《三国志·魏书·张辽传》"},{"code":"盾断疾和奇放","name":"俞大猷","seal":"猷","dynasty":"明","title":"明 · 右都督","epithet":"文武兼资的抗倭名将","cardLine":"俞龙戚虎","tagline":"剑经传世，俞龙戚虎。","period":"嘉靖年间 · 东南沿海","story":"嘉靖年间，俞大猷转战浙江、福建、广东沿海，与戚继光并肩抗倭，屡立战功；他精于水战和车营，还著有武术名篇《剑经》，与戚继光并称“俞龙戚虎”。","source":"《明史·俞大猷传》"},{"code":"盾断稳刚正放","name":"于谦","seal":"谦","dynasty":"明","title":"明 · 兵部尚书","epithet":"北京保卫战的中流砥柱","cardLine":"北京保卫战","tagline":"粉身碎骨浑不怕，要留清白在人间。","period":"正统十四年 · 北京","story":"正统十四年，土木堡之变后瓦剌大军逼近北京。于谦力排南迁之议，拥立景帝，组织军民二十余万列阵九门，最终击退瓦剌，保住京师。","source":"《明史·于谦传》"},{"code":"盾断稳和正敛","name":"羊祜","seal":"祜","dynasty":"西晋","title":"西晋 · 征南大将军","epithet":"以德服人的征南大将军","cardLine":"荆州遗策","tagline":"以德服人，十年磨一剑。","period":"西晋 · 荆州","story":"羊祜镇守荆州近十年，与吴将陆抗隔江相望，以德信相待，练兵积谷，为西晋灭吴打下基础。他临终前举荐杜预接任，后来杜预完成了灭吴大业。","source":"《晋书·羊祜传》"},{"code":"锋谋疾刚奇放","name":"陈汤","seal":"汤","dynasty":"西汉","title":"西汉 · 关内侯","epithet":"矫诏远征的破虏名将","cardLine":"虽远必诛","tagline":"明犯强汉者，虽远必诛。","period":"建昭三年 · 郅支城","story":"建昭三年，陈汤与甘延寿率军远征康居，攻破郅支城，斩杀郅支单于，留下“明犯强汉者，虽远必诛”的豪言。","source":"《汉书·陈汤传》"},{"code":"锋谋疾和奇放","name":"班超","seal":"超","dynasty":"东汉","title":"东汉 · 定远侯","epithet":"三十六骑定西域的定远侯","cardLine":"定远西域","tagline":"不入虎穴，焉得虎子。","period":"永平十六年 · 西域","story":"永平十六年，班超率三十六人出使西域，夜袭匈奴使团，留下“不入虎穴，焉得虎子”的名句。此后经营西域三十余年，使五十余国归附汉朝。","source":"《后汉书·班超传》"},{"code":"锋谋稳刚奇敛","name":"陈庆之","seal":"庆","dynasty":"南朝梁","title":"南朝梁 · 白袍将军","epithet":"七千白袍入洛阳的儒将","cardLine":"白袍入洛","tagline":"千兵万马避白袍。","period":"大通二年 · 洛阳","story":"大通二年，陈庆之率七千白袍军护送北魏宗室元颢北还，先后攻下三十二城，历经四十七战，一度攻入洛阳，留下“千兵万马避白袍”的传奇。","source":"《梁书·陈庆之传》"},{"code":"锋谋稳和奇敛","name":"李愬","seal":"愬","dynasty":"唐","title":"唐 · 凉国公","epithet":"雪夜奇袭的淮西克星","cardLine":"雪夜袭蔡州","tagline":"风雪袭蔡州，一战定淮西。","period":"元和十二年 · 蔡州","story":"元和十二年，李愬在风雪之夜率军奇袭蔡州，生擒淮西节度使吴元济，结束了长达数年的淮西割据。他善待降将降卒，善于麻痹对手、等待战机。","source":"《旧唐书·李愬传》"},{"code":"锋断疾刚正敛","name":"赵云","seal":"云","dynasty":"蜀汉","title":"蜀汉 · 永昌亭侯","epithet":"一身是胆的常胜护卫","cardLine":"一身是胆","tagline":"一身是胆，沉稳如山。","period":"建安十三年 · 长坂","story":"建安十三年，曹操南征，刘备在当阳长坂大败。赵云怀抱幼主刘禅，保护甘夫人突围脱险；后来在汉水之战中以空营退敌，被刘备赞为“一身是胆”。","source":"《三国志·蜀书·赵云传》及裴松之注"},{"code":"锋断疾和正敛","name":"高长恭","seal":"高","dynasty":"北齐","title":"北齐 · 兰陵王","epithet":"貌柔心壮的兰陵王","cardLine":"邙山破围","tagline":"五百骑破围，一曲入阵来。","period":"河清三年 · 邙山","story":"河清三年，北周大军围攻洛阳，高长恭率五百骑兵冲入重围，与城内守军会合，取得邙山大捷。他治军宽厚，与将士同甘共苦，后世还把这段故事演绎成《兰陵王入阵曲》。","source":"《北齐书·兰陵武王孝瓘传》"},{"code":"锋断稳刚正敛","name":"杜预","seal":"预","dynasty":"西晋","title":"西晋 · 当阳县侯","epithet":"博学多谋的灭吴统帅","cardLine":"杜武库","tagline":"博学多谋，力主平吴。","period":"咸宁五年 · 江陵","story":"咸宁五年，杜预率军南下伐吴，攻克江陵，招降荆州诸郡；他又力主顺流东进，支持王濬水军直取建业，为西晋统一天下立下大功。他博学多谋，被时人称为“杜武库”。","source":"《晋书·杜预传》"},{"code":"锋断稳和奇敛","name":"韦睿","seal":"睿","dynasty":"南朝梁","title":"南朝梁 · 护军将军","epithet":"坐板舆督战的韦虎","cardLine":"钟离大捷","tagline":"板舆督战，胆略过人。","period":"天监五年 · 钟离","story":"天监五年，韦睿率军攻合肥，堰淝水灌城，大破魏军；次年钟离之战，他沉着指挥，与曹景宗等大破北魏大军。韦睿体弱不能骑马，常坐板舆督战，却以胆略闻名，人称“韦虎”。","source":"《梁书·韦睿传》"},{"code":"盾谋疾刚正放","name":"宗泽","seal":"泽","dynasty":"南宋","title":"南宋 · 东京留守","epithet":"三呼渡河的东京留守","cardLine":"三呼渡河","tagline":"三呼渡河，丹心不灭。","period":"建炎元年 · 东京","story":"建炎元年，宗泽任东京留守，整修城防、联络两河义军，多次击退金军，使开封重新成为抗金中心。他前后二十余次上书请高宗还都，临终仍三呼“渡河”。","source":"《宋史·宗泽传》"},{"code":"盾谋疾和正放","name":"刘锜","seal":"锜","dynasty":"南宋","title":"南宋 · 太尉","epithet":"以少胜多的顺昌名将","cardLine":"顺昌大捷","tagline":"顺昌一战，以少胜多。","period":"绍兴十年 · 顺昌","story":"绍兴十年，金军南侵，刘锜率八字军坚守顺昌，以逸待劳、频频出击，大破金军精锐，取得顺昌大捷，扭转了当时的战局。","source":"《宋史·刘锜传》"},{"code":"盾谋稳刚奇敛","name":"司马懿","seal":"懿","dynasty":"曹魏","title":"曹魏 · 太傅","epithet":"能忍善谋的曹魏柱石","cardLine":"坚守待变","tagline":"沉住气，才能等到转机。","period":"青龙二年 · 五丈原","story":"青龙二年，诸葛亮最后一次北伐，司马懿率魏军坚守不战，与蜀军相持百余日，最终蜀军粮尽退兵。他后来平定辽东公孙渊，是曹魏后期最重要的军事统帅。","source":"《晋书·宣帝纪》"},{"code":"盾谋稳和奇放","name":"种世衡","seal":"衡","dynasty":"北宋","title":"北宋 · 青涧城守将","epithet":"筑城安边的西北名将","cardLine":"青涧安边","tagline":"筑城安边，以信服羌。","period":"康定年间 · 青涧城","story":"康定年间，种世衡在延州修筑青涧城，招抚羌人、训练边军，又用反间计除掉西夏大将野利旺荣、野利遇乞，为北宋西北边防做出重要贡献。","source":"《宋史·种世衡传》"},{"code":"盾断疾刚正敛","name":"曹玮","seal":"玮","dynasty":"北宋","title":"北宋 · 武威郡公","epithet":"沉勇善谋的守边名将","cardLine":"三都谷大捷","tagline":"沉勇善谋，守边有方。","period":"大中祥符九年 · 三都谷","story":"曹玮是曹彬之子，镇守西北边境近四十年，以严明军纪和灵活用兵著称。三都谷之战，他率军大破吐蕃，稳定了北宋西北边防。","source":"《宋史·曹玮传》"},{"code":"盾断疾和正放","name":"陶侃","seal":"侃","dynasty":"东晋","title":"东晋 · 长沙郡公","epithet":"勤勉自励的东晋柱石","cardLine":"运甓励志","tagline":"运甓励志，勤能补拙。","period":"东晋 · 荆州","story":"陶侃出身寒门，少有壮志，后来多次平定叛乱，官至太尉，封长沙郡公。他治理荆州多年，勤于政事、珍惜物力，民间留下“陶侃运甓”的典故。","source":"《晋书·陶侃传》"},{"code":"盾断稳刚奇放","name":"檀道济","seal":"檀","dynasty":"南朝宋","title":"南朝宋 · 司空","epithet":"唱筹量沙的刘宋长城","cardLine":"唱筹量沙","tagline":"唱筹量沙，智退魏军。","period":"元嘉八年 · 历城","story":"元嘉八年，檀道济率军北伐，粮尽退兵。他夜间命士兵唱筹量沙，把仅剩的粮食覆盖在沙堆上，让魏军误以为宋军粮足，不敢追击，全军得以安全撤回。","source":"《宋书·檀道济传》"},{"code":"盾断稳和奇敛","name":"郭登","seal":"登","dynasty":"明","title":"明 · 大同总兵","epithet":"临危守城的铁壁总兵","cardLine":"大同固守","tagline":"城在人在，寸步不让。","period":"正统十四年 · 大同","story":"正统十四年，土木堡之变后，瓦剌军挟明英宗逼近大同。郭登严令守军固守城池，又设计袭击瓦剌军营，使敌军不敢久留，保全了大同。","source":"《明史·郭登传》"}]};/* 青锋将谱 · 视觉与导览层
    计分、题目顺序、本地存储、复制和分享图仍由 MBTI Maker 运行时负责。 */
 (function () {
   "use strict";
@@ -5087,20 +5660,22 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
   }
 
   /* ---------- 结果页：武将档案 ---------- */
-  function generalHeroMarkup(general) {
-    var tags = poleNamesForCode(general.code).map(function (name) {
-      return "<li>" + esc(name) + "</li>";
+  function generalHeroMarkup(general, ranked) {
+    var top = ranked.slice(0, 3);
+    var dominant = top[0];
+    var tags = top.map(function (item) {
+      return "<li>" + esc(item.pole.name) + "</li>";
     }).join("");
     return (
       '<div class="qf-seal qf-seal--hero" aria-hidden="true"><span>' + esc(general.seal) + "</span></div>" +
       '<div class="qf-general-hero__main">' +
-      '<p class="qf-general-kicker">最像你的武将</p>' +
       '<h2 class="qf-general-name" id="qf-general-title">' + esc(general.name) + "</h2>" +
-      '<p class="qf-general-meta"><span>' + esc(general.dynasty) + "</span><i aria-hidden=\"true\"></i><span>" +
-      esc(shortTitle(general)) + "</span><i aria-hidden=\"true\"></i><span>" + esc(general.epithet) + "</span></p>" +
+      '<p class="qf-general-persona">' + esc(general.epithet) + "</p>" +
+      '<p class="qf-general-faction">' + esc(general.dynasty) + " · " + esc(shortTitle(general)) + "</p>" +
       '<ul class="qf-keywords" aria-label="性格关键词">' + tags + "</ul>" +
-      '<div class="qf-voice" role="note" aria-label="人物心声，创意文案，不是史料原话">' +
-      '<p class="qf-voice__label">人物心声<span>创意文案</span></p>' +
+      '<div class="qf-general-dominant"><span class="qf-dominant">主导维度 · ' + esc(dominant.axis.name) + " · " + esc(dominant.pole.name) + "</span></div>" +
+      '<div class="qf-voice" role="note" aria-label="人物心声">' +
+      '<p class="qf-voice__label">人物心声</p>' +
       '<p class="qf-voice__quote">“' + esc(general.tagline) + '”</p>' +
       "</div>" +
       "</div>"
@@ -5159,16 +5734,14 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
     });
   }
 
-  function fitLineMarkup(insights, ranked) {
+  function fitLineMarkup(insights) {
     var fit = Math.round(50 + insights.reduce(function (sum, item) {
       return sum + item.deviation;
     }, 0) / Math.max(1, insights.length));
-    var dominant = ranked[0];
     return (
       '<div class="qf-fit-score" aria-hidden="true"><strong>' + fit + "</strong><span>%</span></div>" +
       '<div class="qf-fit-copy"><p class="qf-fit-label">将星契合指数</p>' +
-      '<div class="qf-fit-meta"><span class="qf-dominant">主导维度 · ' + esc(dominant.axis.name) + " · " + esc(dominant.pole.name) + "</span>" +
-      '<span class="qf-fit-note">由六维倾向的清晰度换算 · 仅供趣味参考</span></div></div>'
+      '<p class="qf-fit-note">由六维倾向的清晰度换算 · 仅供趣味参考</p></div>'
     );
   }
 
@@ -5197,6 +5770,28 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
     );
   }
 
+  function realityMarkup(ranked) {
+    var text = ranked.slice(0, 2).map(function (item) {
+      return item.pole.reality;
+    }).join(" ");
+    return (
+      '<div class="qf-reality__box">' +
+      '<span class="qf-reality__label">现实互动方式</span>' +
+      "<p>" + esc(text) + "</p>" +
+      "</div>"
+    );
+  }
+
+  function linesMarkup(ranked) {
+    var items = ranked.slice(0, 3).map(function (item) {
+      return '<p class="qf-lines__item">“' + esc(item.pole.motto) + "”</p>";
+    }).join("");
+    return (
+      '<div class="qf-lines__list">' + items + "</div>" +
+      '<p class="qf-lines__note">根据本次倾向生成的创意台词，非史料原话。</p>'
+    );
+  }
+
   function enhanceResult() {
     var sheet = player.querySelector(".result-sheet");
     if (!sheet) return;
@@ -5214,8 +5809,16 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
     var codeBlock = sheet.querySelector(".result-code");
     if (!codeBlock) return;
 
+    var insights = trendInsights(sheet);
+    var ranked = rankInsights(insights);
+    var dominant = ranked[0];
+    if (!dominant) return;
+
     var hero = sheet.querySelector(".qf-general-hero");
-    if (hero && hero.getAttribute("data-general") !== general.name) {
+    if (
+      hero &&
+      (hero.getAttribute("data-general") !== general.name || !hero.querySelector(".qf-general-persona"))
+    ) {
       hero.remove();
       hero = null;
     }
@@ -5224,7 +5827,7 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
       hero.className = "qf-general-hero";
       hero.setAttribute("data-general", general.name);
       hero.setAttribute("aria-labelledby", "qf-general-title");
-      hero.innerHTML = generalHeroMarkup(general);
+      hero.innerHTML = generalHeroMarkup(general, ranked);
       codeBlock.insertAdjacentElement("afterend", hero);
     }
 
@@ -5243,11 +5846,8 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
       prose.insertAdjacentElement("afterend", story);
     }
 
-    var insights = trendInsights(sheet);
-    var ranked = rankInsights(insights);
-    var dominant = ranked[0];
     if (dominant) {
-      // 契合指数与主导维度：紧接在六字将格之后、武将名之前。
+      // 契合指数：位于顶部卡片最上方，下面依次是武将名、性格、派系与心声。
       var fitLine = sheet.querySelector(".qf-fit-line");
       if (fitLine && fitLine.getAttribute("data-general") !== general.name) {
         fitLine.remove();
@@ -5258,8 +5858,8 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
         fitLine.className = "qf-fit-line";
         fitLine.setAttribute("data-general", general.name);
         fitLine.setAttribute("role", "group");
-        fitLine.setAttribute("aria-label", "将星契合指数与主导维度");
-        fitLine.innerHTML = fitLineMarkup(insights, ranked);
+        fitLine.setAttribute("aria-label", "将星契合指数");
+        fitLine.innerHTML = fitLineMarkup(insights);
         hero.insertAdjacentElement("beforebegin", fitLine);
       }
 
@@ -5289,35 +5889,59 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
         story.insertAdjacentElement("afterend", common);
       }
 
-      // 05 · 性格盲点与提醒：来自主导倾向的专属提醒。
+      var tendenciesSection = sheet.querySelector(".tendencies");
+
+      // 05 · 现实中的你：取倾向最鲜明的两个维度，写出现实里的互动方式。
+      var reality = sheet.querySelector(".qf-reality");
+      if (reality && reality.getAttribute("data-general") !== general.name) {
+        reality.remove();
+        reality = null;
+      }
+      if (!reality && tendenciesSection) {
+        reality = document.createElement("section");
+        reality.className = "qf-reality";
+        reality.setAttribute("data-general", general.name);
+        reality.setAttribute("aria-labelledby", "qf-reality-title");
+        reality.innerHTML =
+          '<div class="qf-part-head"><span class="qf-part-num">05</span><h3 class="qf-part-title" id="qf-reality-title">现实中的你</h3></div>' +
+          realityMarkup(ranked);
+        tendenciesSection.insertAdjacentElement("afterend", reality);
+      }
+
+      // 06 · 性格盲点与提醒：来自主导倾向的专属提醒。
       var blind = sheet.querySelector(".qf-blind");
       if (blind && blind.getAttribute("data-general") !== general.name) {
         blind.remove();
         blind = null;
       }
-      if (!blind) {
-        var tendenciesSection = sheet.querySelector(".tendencies");
-        if (tendenciesSection) {
-          blind = document.createElement("section");
-          blind.className = "qf-blind";
-          blind.setAttribute("data-general", general.name);
-          blind.setAttribute("aria-labelledby", "qf-blind-title");
-          blind.innerHTML =
-            '<div class="qf-part-head"><span class="qf-part-num">05</span><h3 class="qf-part-title" id="qf-blind-title">性格盲点与提醒</h3></div>' +
-            blindMarkup(dominant);
-          tendenciesSection.insertAdjacentElement("afterend", blind);
-        }
+      var blindAnchor = reality || tendenciesSection;
+      if (!blind && blindAnchor) {
+        blind = document.createElement("section");
+        blind.className = "qf-blind";
+        blind.setAttribute("data-general", general.name);
+        blind.setAttribute("aria-labelledby", "qf-blind-title");
+        blind.innerHTML =
+          '<div class="qf-part-head"><span class="qf-part-num">06</span><h3 class="qf-part-title" id="qf-blind-title">性格盲点与提醒</h3></div>' +
+          blindMarkup(dominant);
+        blindAnchor.insertAdjacentElement("afterend", blind);
       }
-    }
 
-    // “点选六字”是交互提示，不应出现在下载的静态分享图里。
-    var intro = sheet.querySelector(".result-intro");
-    if (intro && !intro.querySelector(".qf-intro-hint")) {
-      var hint = document.createElement("span");
-      hint.className = "qf-intro-hint";
-      hint.setAttribute("data-no-capture", "true");
-      hint.textContent = " · 点选六字可看解读";
-      intro.append(hint);
+      // 07 · 你的三句人物台词：取倾向最鲜明的三个维度各写一句创意台词。
+      var lines = sheet.querySelector(".qf-lines");
+      if (lines && lines.getAttribute("data-general") !== general.name) {
+        lines.remove();
+        lines = null;
+      }
+      if (!lines && blind) {
+        lines = document.createElement("section");
+        lines.className = "qf-lines";
+        lines.setAttribute("data-general", general.name);
+        lines.setAttribute("aria-labelledby", "qf-lines-title");
+        lines.innerHTML =
+          '<div class="qf-part-head"><span class="qf-part-num">07</span><h3 class="qf-part-title" id="qf-lines-title">你的三句人物台词</h3></div>' +
+          linesMarkup(ranked);
+        blind.insertAdjacentElement("afterend", lines);
+      }
     }
 
     var caption = sheet.querySelector(".tendencies .section-caption");
@@ -5328,6 +5952,10 @@ ${e.site.disclaimer}`;try{if(navigator.clipboard?.writeText)await navigator.clip
         setTextIfChanged(small, "比例来自本次作答");
       }
     }
+
+    // 顶部小标题直接改文本，避免分享图生成时伪元素与原文本叠加。
+    var reportLabel = sheet.querySelector(".result-heading > span");
+    if (reportLabel) setTextIfChanged(reportLabel, "你的将星报告");
   }
 
   function enhanceChrome() {
